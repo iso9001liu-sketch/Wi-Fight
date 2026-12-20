@@ -1,14 +1,14 @@
 (function (Wi) {
   "use strict";
-  const {W,H,alive,aim,protectedBy}=Wi.B;
+  const {alive,aim,protectedBy}=Wi.B;
   const atlas=new Image();
   atlas.src=document.getElementById("mascots").getAttribute("href");
   const tau=Math.PI*2;
   const shades=[["#acf07c","#71cf70"],["#ffe89b","#e8b475"],["#aff6c9","#64d29e"],["#d8e8ff","#92c1ed"],["#e6cdff","#a894e8"]];
-  function renderer(canvas){
+  function renderer(canvas,{width:W,height:H,mobile}){
     const c=canvas.getContext("2d");
     // Increase the backing resolution for retina displays, keeping world coordinates stable.
-    const res=Math.min(2,Math.max(1,devicePixelRatio));
+    const res=Math.min(mobile?1.5:2,Math.max(1,devicePixelRatio));
     canvas.width=W*res;canvas.height=H*res;
     c.scale(res,res);
     c.lineJoin=c.lineCap="round";
@@ -79,7 +79,7 @@
       }
       c.restore();
       for(let i=0;i<21;i++){
-        const x=32+141*i%905,y=i%2?10+(i*29%45):H-12-i*39%40;
+        const x=32+141*i%(W-55),y=i%2?10+(i*29%45):H-12-i*39%40;
         oval(x,y+2,11,5,"#3e8a6844");flower(x,y,5+i%4);
         if(i%3===0)flower(x+13,y+6,4);
       }
@@ -165,8 +165,13 @@
       const {p,skill:k,body}=s,{x,y}=p,id=k.parts.find(i=>i!==body);
       const motion=s.fx.find(f=>f.hero);
       const f=motion?1-motion.left/motion.life:1;
-      const bodyX=motion?motion.x+(x-motion.x)*Math.sin(f*Math.PI/2):x;
-      const bodyY=motion?motion.y+(y-motion.y)*Math.sin(f*Math.PI/2)-(motion.leap?Math.sin(f*Math.PI)*90:0):y;
+      let bodyX=x,bodyY=y;
+      if(motion){
+        const reach=mobile?Math.sin(f*Math.PI):1-Math.sin(f*Math.PI/2);
+        const end=mobile?motion.to:motion;
+        bodyX+=(end.x-x)*reach;
+        bodyY+=(end.y-y)*reach-(motion.leap?Math.sin(f*Math.PI)*64:0);
+      }
       oval(x,y+19,32,11,"#24446849");
       oval(x,y+18,34,14,null,"#fff",3);
       if(p.safe>0)ring(p,40,"#fff3","#eaffff",4);
@@ -227,6 +232,11 @@
       else c.drawImage(background,0,0,W,H);
       c.save();
       if(s.shaking>0)c.translate(Math.sin(t*159)*s.shaking*22,Math.cos(t*182)*s.shaking*22);
+      if(mobile&&!s.result&&s.skill.range<300){
+        c.save();c.setLineDash([8,11]);
+        ring(s.p,s.skill.range,null,s.p.cd?"#fff5":"#fffd",3.5);
+        c.restore();
+      }
       for(const e of s.enemies.filter(alive)){
         if(e.attack)telegraph(e.attack);
         const guard=protectedBy(s,e);

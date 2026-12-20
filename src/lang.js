@@ -150,6 +150,20 @@ Terjang musuh pertama dengan daya 3 dan dorong. Benturan memberi 2 lagi ke tiap 
 اندفاع|سهم السماء|كرة النار|جرس الجليد|دوامة الكروم|قبضة الزلزال|السهم الخارق|انفجار مزدوج|جرس القطب|كرمتان|القبضة الطائرة|لكمة اللهب|اندفاع الجليد|قفزة الشوك|سهم الشهاب|رمح الجليد|سهم الكرمة|ذوبان خاطف|زهرة النار|زهرة الصقيع
 اندفع بقوة 3 وادفع أول عدو. يسبب الاصطدام ضررًا إضافيًا قدره 2 لكل عدو يصطدم.|اخترق الصف بقوة 2 لكل عدو. توقف الصخور السهم.|تنفجر الكرة عند أول عدو أو صخرة أو نقطة التصويب بقوة 3 في المنطقة.|أصب أول عدو بقوة 2 وأوقف هجومه وجمّده لمدة 1.5 ث.|أصب المحيطين بقوة 2 واسحبهم وعطّلهم لمدة 0.6 ث.|ادفع بقوة 4. يطلق الاصطدام موجة بقوة 3.|اخترق الصخور وصف الأعداء بقوة 3 لكل عدو.|انفجار بقوة 3 ثم آخر بقوة 2 بعد 0.7 ث.|جمّد المجموعة لمدة 1.8 ث وأوقف الهجوم بقوة 3.|اسحب بقوة 2 وقيّد لمدة 0.8 ث. كرر الضربة بعد 0.7 ث.|اخترق الصف بقوة 2 وادفعه. يضيف الاصطدام 2.|اندفع بقوة 4 وأصب المحيطين بقوة 3.|اندفع بقوة 3 وادفع وجمّد لمدة 1.3 ث. يتجمد القريبون ويتلقون 1. يضيف الاصطدام 2.|اقفز فوق الصخور وأصب بقوة 3 واسحب وقيّد لمدة 0.65 ث.|اخترق بقوة 2. تسبب كل إصابة انفجارًا بقوة 1.|اخترق الصف بقوة 2 وجمّده لمدة 1.25 ث.|اسحب الصف إلى أول هدف بقوة 3 وقيّد لمدة 0.8 ث.|جمّد المنطقة لمدة ثانية بقوة 2. بعد 0.7 ث تضرب النار بقوة 2.|اسحب بقوة 1 وقيّد لمدة 0.8 ث. ينفجر المركز بقوة 3 بعد 0.7 ث.|اسحب المحيطين بقوة 3 وجمّدهم لمدة 1.4 ث.
 `);
+  const touch={
+    en:["Move the stick to start","Auto attack","Drag the stick to move. Release to stop. Steer clear of red zones.","Your buddy aims and attacks automatically when a foe is in reach and the bar is full. Move closer for melee attacks."],
+    ru:["Сдвиньте стик, чтобы начать","Автоатака","Ведите стик, чтобы двигаться. Отпустите его, чтобы остановиться. Избегайте красных зон.","Когда шкала заполнена и враг в пределах досягаемости, герой сам целится и атакует. Для ближнего боя подойдите поближе."],
+    es:["Mueve la palanca para empezar","Ataque auto.","Arrastra la palanca para moverte y suéltala para parar. Esquiva las zonas rojas.","Con la barra llena, tu personaje apunta y ataca automáticamente a los enemigos a su alcance. Acércate para atacar cuerpo a cuerpo."],
+    pt:["Mova o controle para começar","Ataque auto.","Arraste o controle para se mover e solte para parar. Evite as áreas vermelhas.","Quando a barra estiver cheia e houver um inimigo ao alcance, o personagem mira e ataca sozinho. Aproxime-se para atacar corpo a corpo."],
+    zh:["推动摇杆开始","自动攻击","拖动摇杆移动，松手停步。赶在红色区域蓄满前离开。","进度条满后，伙伴会自动瞄准并攻击范围内的敌人。近战需要你先走近敌人。"],
+    ar:["حرّك العصا للبدء","هجوم تلقائي","اسحب العصا للتحرك وأفلتها للتوقف. تجنّب المناطق الحمراء.","عند امتلاء الشريط، يصوّب رفيقك ويهاجم تلقائيًا إذا كان العدو في المدى. اقترب من العدو للقتال القريب."],
+    ja:["スティックを動かして開始","自動攻撃","スティックを倒して移動し、離すと止まります。赤い範囲から逃げましょう。","ゲージが満タンになると、射程内の敵を自動で狙って攻撃します。近接攻撃のときは敵に近づきましょう。"],
+    ko:["스틱을 움직여 시작","자동 공격","스틱을 밀어 이동하고 손을 떼면 멈춰요. 붉은 구역을 피하세요.","게이지가 가득 차면 사거리 안의 적을 자동으로 조준하고 공격해요. 근접 공격은 적에게 다가가야 해요."],
+    id:["Gerakkan stik untuk mulai","Serang otomatis","Geser stik untuk bergerak dan lepaskan untuk berhenti. Hindari zona merah.","Saat bilah penuh, karaktermu otomatis membidik dan menyerang musuh dalam jangkauan. Dekati musuh untuk serangan jarak dekat."]
+  };
+  for(const [code,item] of Object.entries(dict)){
+    [item.stick,item.auto,item.stickHelp,item.autoHelp]=touch[code];
+  }
   function change(code){
     if(!Object.hasOwn(dict,code))code="en";
     const l=dict[code];

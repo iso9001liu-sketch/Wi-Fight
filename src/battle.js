@@ -37,14 +37,18 @@
     return {index:-1,rocks:[{x:424,y:270,r:40},{x:719,y:400,r:48}],
       foes:[[300,270],[271,202],[361,141],[302,350],[630,270]].map(([x,y])=>({x,y,kind:0}))};
   }
-  function spawn(level,skill,hp=MAX_HP,body=skill.parts[0]){
+  function spawn(level,skill,hp=MAX_HP,body=skill.parts[0],mobile=false){
     const practice=level.index===-1;
+    // Reposition objects on a taller field. Keep hitboxes, speeds and radii circular.
+    const width=mobile?800:W,height=mobile?704:H;
+    const place=o=>({...o,x:o.x*width/W,y:o.y*height/H});
     const enemies=level.foes.map((f,i)=>{
       const life=practice?10:([4,5,4,5,18][f.kind]+(level.index>=3&&f.kind===0?1:0));
-      return {...f,id:i,r:f.kind===4?44:25,hp:life,max:life,wait:.5+i*.32,slow:0,ice:0,flash:0,attack:null,turn:0};
+      return {...place(f),id:i,r:f.kind===4?44:25,hp:life,max:life,wait:.5+i*.32,slow:0,ice:0,flash:0,attack:null,turn:0};
     });
-    return {level,skill,body,practice,p:{x:practice?172:138,y:270,r:26,hp,cd:0,safe:0,dash:0},
-      enemies,rocks:level.rocks,fx:[],echoes:[],time:0,started:false,result:null,shots:0,damage:0,
+    return {level,skill,body,practice,mobile,width,height,
+      p:place({x:practice?172:138,y:270,r:26,hp,cd:0,safe:0,dash:0}),
+      enemies,rocks:level.rocks.map(place),fx:[],echoes:[],time:0,started:false,result:null,shots:0,damage:0,
       goto:null,queued:null,shaking:0,sound:()=>{}};
   }
   function protectedBy(s,e) {
@@ -56,12 +60,12 @@
     if(dot<0||Math.abs(offset)>r)return Infinity;
     return Math.max(0,dot-Math.sqrt(Math.max(0,r*r-offset*offset)));
   }
-  function border(a,d,r){
-    return Math.min(d.x>0?(W-r-a.x)/d.x:d.x<0?(r-a.x)/d.x:Infinity,
-      d.y>0?(H-r-a.y)/d.y:d.y<0?(r-a.y)/d.y:Infinity);
+  function border(s,a,d,r){
+    return Math.min(d.x>0?(s.width-r-a.x)/d.x:d.x<0?(r-a.x)/d.x:Infinity,
+      d.y>0?(s.height-r-a.y)/d.y:d.y<0?(r-a.y)/d.y:Infinity);
   }
   function travel(s,a,u,n,r,ignore=false){
-    let length=Math.min(n,border(a,u,r));
+    let length=Math.min(n,border(s,a,u,r));
     if(!ignore) for(const o of s.rocks)length=Math.min(length,ray(a,u,o,o.r+r));
     return Math.max(0,length);
   }
@@ -70,7 +74,7 @@
       const min=o.r+b.r;
       if(dist(b,o)<min)Object.assign(o,add(b,dir(b,o),min+.01));
     }
-    o.x=clamp(o.x,o.r,W-o.r);o.y=clamp(o.y,o.r,H-o.r);
+    o.x=clamp(o.x,o.r,s.width-o.r);o.y=clamp(o.y,o.r,s.height-o.r);
   }
   function aim(s,to) {
     const a=s.p,k=s.skill,u=dir(a,to),shape=k.shape;
@@ -91,6 +95,26 @@
     const center=shape==="ring"?pos(a):hits.length?pos(hits[0].e):target;
     const zone=k.radius?s.enemies.filter(e=>alive(e)&&dist(center,e)<=k.radius+e.r*.5):[];
     return {u,from:pos(a),target,center,hits:hits.map(h=>h.e),zone};
+  }
+  // Score the actual contacts, including splash, blocked shots and piercing.
+  // Looking for targets must never enqueue movement or waste a cooldown.
+  function autoTarget(s){
+    let best=null,bestScore=0;
+    for(const e of s.enemies){
+      if(!alive(e)||protectedBy(s,e))continue;
+      const {hits,zone}=aim(s,e);
+      const targets=new Set([...hits,...zone]);
+      if(!targets.has(e))continue;
+      let score=0;
+      for(const hit of targets){
+        if(protectedBy(s,hit))continue;
+        score+=hit.kind===3?10:1;
+        if(hit.attack&&(s.skill.freeze||s.skill.root||s.skill.push))score+=1;
+      }
+      score+=1/(1+dist(s.p,e));
+      if(score>bestScore){best=e;bestScore=score}
+    }
+    return best;
   }
   function fx(s,type,o,life,props={}){
     s.fx.push({type,...pos(o),life,left:life,...props});
@@ -160,8 +184,11 @@
     if(projectile){
       fx(s,k.shape,from,.24,{to:k.shape==="line"?target:center,color,ice:!!k.freeze});
     }else if(k.shape!=="ring"){
-      Object.assign(p,target);p.safe=Math.max(p.safe,.26);
-      fx(s,"rush",from,.21,{to:pos(p),color,leap:k.shape==="leap",hero:true});
+      // An automatic lunge returns to the stick position instead of relocating
+      // the player into a telegraphed strike.
+      if(!s.mobile)Object.assign(p,target);
+      p.safe=Math.max(p.safe,.26);
+      fx(s,"rush",from,s.mobile?.31:.21,{to:target,color,leap:k.shape==="leap",hero:true});
     }
     if(k.radius)fx(s,"wave",center,.4,{r:k.radius,color,leaf:k.pull,ice:k.freeze});
     if(k.echo)s.echoes.push({...center,delay:.7,power:k.echo,r:k.echoRadius||k.radius,color:k.key==="44"?color:"#ff6632"});
@@ -281,10 +308,10 @@
     const p=s.p;
     const steering=!!(move.x||move.y);
     if(steering){s.started=true;s.goto=null;s.bypass=null}
-    if(!s.started&&!s.practice)return;
+    if(!s.started&&(s.mobile||!s.practice))return;
     s.time+=dt;
     for(const key of ["cd","safe","dash"])p[key]=Math.max(0,p[key]-dt);
-    if(s.queued){
+    if(!s.mobile&&s.queued){
       const target=s.queued;
       if(!alive(target)){s.goto=null;s.queued=null}
       else if(dist(target,p)<=s.skill.range+target.r*.32){
@@ -296,7 +323,12 @@
     if(s.goto && dist(s.goto,p)<5)s.goto=null;
     const v=s.goto?walkDirection(s):move;
     if(v.x||v.y){
-      Object.assign(p,add(p,unit(v.x,v.y),232*dt));constrain(s,p);
+      const speed=s.mobile?Math.min(1,Math.hypot(v.x,v.y)):1;
+      Object.assign(p,add(p,unit(v.x,v.y),232*speed*dt));constrain(s,p);
+    }
+    if(s.mobile&&s.started&&p.cd===0){
+      const target=autoTarget(s);
+      if(target)cast(s,target);
     }
     for(const echo of s.echoes)if((echo.delay-=dt)<=0){
       fx(s,"wave",echo,.4,{color:echo.color,r:echo.r});
@@ -311,7 +343,7 @@
       else if(!s.enemies.some(alive))s.result="win";
     }
   }
-  const data={W,H,MAX_HP,dist,dir,add,alive,protectedBy,aim,spawn,route,dojo,step,cast,dodge};
+  const data={W,H,MAX_HP,dist,dir,add,alive,protectedBy,aim,autoTarget,spawn,route,dojo,step,cast,dodge};
   if(typeof module!=="undefined"&&module.exports)module.exports=data;
   else root.Wi.B=data;
 })(globalThis);

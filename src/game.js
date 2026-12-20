@@ -69,9 +69,10 @@
       `<button lang="${k}" data-lang="${k}" aria-pressed="${k===Wi.lang}">${name}${k===Wi.lang?icon("check"):""}</button>`).join("")}</div>`);
   }
   function help(){
+    const controls=(battle?.state.mobile??Wi.isMobile())?[L.stickHelp,L.autoHelp]:[L.move,L.shoot,L.avoid];
     dialog(L.help,`<div class="instructions">
       <h3>${icon("target")}${L.controls}</h3>
-      <p>${L.move}</p><p>${L.shoot}</p><p>${L.avoid}</p>
+      ${controls.map(p=>`<p>${p}</p>`).join("")}
       <h3>${icon("wifi")}${L.guide}</h3>
       <p>${L.objective}</p><p>${L.rule}</p></div>
       ${page==="home"?secondary("practice",L.practice,"target"):primary("close",L.back,"check")}`);
@@ -111,11 +112,11 @@
   function enter(){
     stop();page="run";
     beep([392,494,587,784]);
-    battle=Wi.mount(game,Wi.B.spawn(run.maps[stage],run.skill,run.hp,run.body),beep,sound,finish);
+    battle=Wi.mount(game,Wi.B.spawn(run.maps[stage],run.skill,run.hp,run.body,Wi.isMobile()),beep,sound,finish);
   }
   function lab(k){
     stop();page="lab";beep([523,659]);
-    battle=Wi.mount(game,Wi.B.spawn(Wi.B.dojo(),k),beep,sound,finish);
+    battle=Wi.mount(game,Wi.B.spawn(Wi.B.dojo(),k,undefined,undefined,Wi.isMobile()),beep,sound,finish);
   }
   function finish(state){
     stop();
@@ -158,8 +159,8 @@
       <h3>2　${L.pair}</h3><div class="link-row">${offers.map(h=>option(h,false)).join("")}</div>
       ${chosenSkill(combine(kept,partner))}
       ${primary("link",L.connect,"wifi")}</section>`;
-    const map=Wi.B.spawn(run.maps[next],combine(kept,partner),run.hp,kept);
-    Wi.renderer(game.querySelector("canvas"))(map,null,0);
+    const map=Wi.B.spawn(run.maps[next],combine(kept,partner),run.hp,kept,Wi.isMobile());
+    Wi.renderer(game.querySelector("canvas"),map)(map,null,0);
   }
   function connect(){
     page="connecting";
