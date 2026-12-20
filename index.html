@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#3fb9fa">
+  <meta name="description" content="Choose a buddy, dodge attacks and fuse skills to reconnect five floating islands. Play Wi-Fight in your browser with touch or keyboard.">
+  <meta property="og:title" content="Wi-Fight">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="Five buddies, twenty skills. Keep one skill and link up with a new partner after every battle.">
+  <title>Wi-Fight</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="sky" aria-hidden="true"></div>
+  <main id="game"></main>
+  <dialog id="popup"></dialog>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <defs><image id="mascots" width="1536" height="1024" href="assets/friends.png"/></defs>
+  </svg>
+  <noscript>Please enable JavaScript.</noscript>
+  <script src="src/skills.js"></script>
+  <script src="src/lang.js"></script>
+  <script src="src/ui.js"></script>
+  <script src="src/battle.js"></script>
+  <script src="src/paint.js"></script>
+  <script src="src/play.js"></script>
+  <script src="src/game.js"></script>
+</body>
+</html>

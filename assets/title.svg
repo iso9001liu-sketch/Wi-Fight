@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 621 205">
+  <title>Wi-Fight</title>
+  <defs>
+    <linearGradient id="white" x1="0" x2=".1" y1="0" y2="1">
+      <stop offset="0" stop-color="#fff"/><stop offset=".58" stop-color="#fff"/><stop offset=".62" stop-color="#dbfbff"/><stop offset="1" stop-color="#8edfff"/>
+    </linearGradient>
+    <linearGradient id="yellow" x1=".15" x2=".2" y1="0" y2="1">
+      <stop offset="0" stop-color="#fff594"/><stop offset=".44" stop-color="#ffe044"/><stop offset=".46" stop-color="#ffcf28"/><stop offset=".92" stop-color="#ffaf16"/>
+    </linearGradient>
+    <path id="wi" d="M51 76 L72 150 Q75 158 78 150 L101 94 Q103 89 106 94 L128 147 Q132 155 134 146 L149 70 M183 103 L186 147 M183 72 l0 .8 M224 117 L246 115"/>
+    <path id="fight" d="M285 147 L284 71 Q307 67 339 68 M288 108 L324 107 M369 98 L370 143 M368 63 l0 .6 M450 93 L450 144 C450 179 428 185 405 171 M449 107 C439 78 401 85 402 119 C403 151 440 151 450 123 M493 52 L493 140 M494 113 Q496 88 516 88 Q540 87 539 112 L540 140 M581 66 L581 121 Q581 143 601 135 M567 91 L596 90"/>
+    <g id="word"><use xlink:href="#wi"/><use xlink:href="#fight"/></g>
+    <path id="waves" d="M142 33 Q177 0 219 26 M159 50 Q179 32 205 46"/>
+    <path id="star" d="M0 -16 Q2 -3 14 0 Q3 3 0 16 Q-3 3 -14 0 Q-2 -3 0 -16Z"/>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <g transform="translate(-8 0) skewX(-1)">
+      <use xlink:href="#word" stroke="#20447c" stroke-width="46" transform="translate(0,7)"/>
+      <use xlink:href="#word" stroke="#2361a7" stroke-width="45"/>
+      <use xlink:href="#word" stroke="#18396e" stroke-width="42"/>
+      <use xlink:href="#wi" stroke="#4eb9ff" stroke-width="28" transform="translate(0 4)"/>
+      <use xlink:href="#fight" stroke="#ec7023" stroke-width="28" transform="translate(0 4)"/>
+      <use xlink:href="#wi" stroke="url(#white)" stroke-width="28"/>
+      <use xlink:href="#fight" stroke="url(#yellow)" stroke-width="28"/>
+      <use xlink:href="#waves" stroke="#18396e" stroke-width="25"/>
+      <use xlink:href="#waves" stroke="#f99b21" stroke-width="14" transform="translate(0 2)"/>
+      <use xlink:href="#waves" stroke="#ffe344" stroke-width="13"/>
+      <path d="M285 64 Q303 61 321 61 M329 61 l2 0 M485 53 l0 10 M402 110 Q405 98 417 96 M148 26 Q156 19 169 16 M577 64 l0 5 M364 59 l1 0" stroke="#fff" stroke-width="5"/>
+    </g>
+    <g stroke="#20447c" stroke-width="5" fill="#ffea66"><use xlink:href="#star" transform="translate(25,32) rotate(-15) scale(1.1)"/><use xlink:href="#star" transform="translate(528,33) rotate(12) scale(.78)"/></g>
+    <g fill="#fff"><use xlink:href="#star" transform="translate(9,132) scale(.65)"/><use xlink:href="#star" transform="translate(597,32) scale(.62)"/><use xlink:href="#star" transform="translate(227,63) scale(.45)"/></g>
+  </g>
+</svg>
