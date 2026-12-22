@@ -36,7 +36,7 @@ h1 small{margin-right:10rem;letter-spacing:0;font:1000 italic 28rem/1 Arial,sans
 #toast{position:absolute;top:185rem;left:50%;transform:translateX(-50%);width:max-content;max-width:386rem;pointer-events:none;background:#123852ea;color:#fff8d3;font-size:15.5rem;padding:9rem 17rem;border-radius:24rem;text-align:center;box-shadow:0 3rem #10304888;animation:float-in .25s ease-out}
 #dock{position:absolute;bottom:19rem;left:12rem;width:376rem;min-height:177rem;border-radius:32rem;padding:12rem 13rem;background:linear-gradient(172deg,#fffff0,#fff3cb);border:3.5rem solid var(--shade);box-shadow:0 5rem 0 var(--shade),0 12rem 0 #143c5d42,inset 0 -6rem #e0b472,inset 0 4rem #fff;text-align:center}
 #pick,#win{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14rem;min-height:146rem;animation:float-in .22s ease-out}
-#ask{font-size:20rem;letter-spacing:.5rem}
+#ask{font-size:18.5rem;letter-spacing:0;text-wrap:balance}
 #ask small{display:block;font-size:14.5rem;color:#40707a;margin-top:2rem;letter-spacing:0}
 #starters{display:flex;align-items:center;gap:12rem}
 .starter{position:relative;width:163rem;height:78rem;border-radius:21rem;border:3rem solid var(--navy);background:linear-gradient(165deg,#fff6a3,#ffd631 66%,#ffa51d);box-shadow:inset 0 4rem #fffbb2,inset 0 -5rem #ed951d,0 4rem var(--shade);gap:5rem}
@@ -60,23 +60,45 @@ h1 small{margin-right:10rem;letter-spacing:0;font:1000 italic 28rem/1 Arial,sans
 #thumb{width:62rem;height:62rem;border-radius:100%;background:radial-gradient(at 43% 25%,#fff38b,#ffd233 54%,#ffa925);box-shadow:inset 0 4rem #fffcd0,inset 0 -6rem #e78527,0 3rem var(--navy);display:grid;place-items:center;border:2.5rem solid #112f4d;transition:transform .14s;pointer-events:none}
 #thumb:after{content:"";border-radius:50%;width:37rem;height:37rem;box-shadow:inset 0 2rem 2rem #db9822,0 2rem #fff497;background:#ffd43c}
 .held #thumb{transition:none}
-.held #stick{box-shadow:inset 0 5rem #0f2a3f,0 0 0 4rem #ffba28,0 5rem 0 3.5rem #fff9e5}
+#stick.held{box-shadow:inset 0 5rem #0f2a3f,0 0 0 4rem #ffba28,0 5rem 0 3.5rem #fff9e5}
 #modal{background:#123a56ac;backdrop-filter:blur(4px);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 #sheet{width:358rem;max-height:780rem;border-radius:29rem;padding:22rem 18rem 25rem;background:var(--paper);border:3.5rem solid var(--shade);box-shadow:0 5rem var(--shade),inset 0 -6rem #e6bd7b;text-align:center;position:relative;animation:float-in .26s ease-out}
 #sheet .round{position:absolute;top:10rem;right:11rem;width:39rem;height:39rem;box-shadow:0 2rem var(--navy)}
 #sheet .round svg{width:21rem;height:21rem}
 #sheet #speaker{left:11rem;right:auto}
 #caption{font-size:23rem;margin-bottom:15rem}
-.maps{display:flex;flex-direction:column;gap:9rem}
-.map{height:57rem;padding:8rem 12rem;border-radius:16rem;border:2rem solid var(--navy);box-shadow:0 2rem var(--shade);justify-content:flex-start;gap:9rem;background:white}
-.map.current{background:#ffe370}
-.map em{font-size:20rem;color:#24718d;font-family:Arial}
-.map span{font-size:17rem}
-.map small{font-size:13rem;margin-left:auto;color:#427e71}
-.map svg{width:24rem;height:24rem}
-.faint{opacity:.35}
+.maps,.regions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10rem}
+.map,.region,nav button{background:white;border:2rem solid var(--navy);box-shadow:0 2rem var(--shade);border-radius:15rem}
+.map{height:64rem;padding:0 7rem;gap:6rem;justify-content:flex-start}
+.map.cleared{background:#d7f8ec}
+.map.current,.region.current{background:#ffe370}
+.map em,.region em{font:900 italic 17rem Arial;color:#24718d;min-width:21rem}
+.map span,.region strong{font-size:15rem;text-align:left;white-space:nowrap}
+.map small{display:block;font-size:12rem;color:#447a81}
+.map svg{width:20rem;height:20rem;margin-left:auto}
+.regions{grid-template-columns:1fr;gap:8rem}
+.region{height:48rem;padding:0 10rem;justify-content:space-between}
+.region strong{width:82rem}
+.region small{width:41rem;text-align:right;font:900 14rem Arial}
 #sheet p{font-size:15rem;line-height:1.65;color:#476570}
-#sheet .story{margin:-4rem 0 15rem}
+#sheet .legend{margin:14rem 0 1rem;font-size:14rem}
+#sheet #allSeas{height:42rem;font-size:15rem;margin-top:12rem;width:100%}
+.tally{display:flex;align-items:center;justify-content:center;gap:6rem;font:900 16rem Arial;color:#225d72;margin:-4rem 0 15rem}
+.tally svg{width:23rem;height:23rem}
+.tally svg+svg{margin-left:20rem}
+nav{display:flex;align-items:center;gap:7rem;margin-bottom:14rem}
+nav button{height:43rem;width:42rem;background:#c5f5ff;border-radius:14rem}
+nav button svg{width:20rem;height:20rem}
+#prev svg{transform:scaleX(-1)}
+#regions{flex:1;background:#184e69;color:#fffbe6;font-size:15rem}
+.progress{display:flex;align-items:center;justify-content:center;gap:4rem}
+.dot{width:8rem;height:8rem;background:#b5c5c6;border-radius:10rem}
+.dot.on{background:#20b7a0}
+.dot.gold{background:#ffbd28;box-shadow:inset 0 -1rem #e28c25}
+.dot.here{outline:1.8rem solid #204564;outline-offset:1rem}
+.nudge{animation:nudge 2.5s ease-in-out infinite}
+.guiding{background:#8efdda}
+@keyframes nudge{50%{box-shadow:0 0 0 4rem #fffca977,0 0 16rem 9rem #ffdc5aac}}
 .hints{display:grid;gap:12rem;margin-bottom:18rem}
 #sheet .hints p{background:#fffef4;border:2rem solid #efdaad;border-radius:15rem;padding:11rem 14rem;text-align:left}
 .hints b{display:block;color:#18768a}
@@ -85,7 +107,15 @@ h1 small{margin-right:10rem;letter-spacing:0;font:1000 italic 28rem/1 Arial,sans
 #win h2{font-size:24rem;display:flex;align-items:center;gap:7rem}
 #win h2 svg{width:29rem;height:29rem}
 #win p{margin:-7rem 0 -2rem;font-size:14.5rem;color:#376370}
-#win>div{display:flex;gap:12rem}
+#win{gap:11rem}
+#win>div{display:flex;gap:9rem}
+#win .cta{height:47rem;font-size:17rem;padding:0 20rem 3rem;gap:6rem}
+#win .progress{height:9rem;margin-bottom:2rem}
+#win .dot{width:15rem}
+#win .cta.secondary{padding:0 15rem 3rem}
+#idea.nudge{transition:box-shadow .4s}
+#tip{font-size:15rem}
+
 .cta.secondary{background:#fffce8;box-shadow:inset 0 -4rem #ecc27e,0 3rem var(--shade);padding:0 16rem 3rem}
 @keyframes float-in{from{translate:0 5rem;opacity:.65}to{translate:0 0;opacity:1}}
 @media(hover:hover){button:enabled:hover{filter:brightness(1.06)}}
@@ -281,9 +311,339 @@ const Art = (() => {
 
 </script>
   <script>
+// Surveyed with node puzzle/lay-out.cjs. Source routes in itinerary.cjs.
+const Charts=[
+  ["浪花板","lh","",[["A","l"]],[[185,403]],[],[],[128,345],"a"],
+  ["斜帆","jd","",[["A","c"],["A","j"]],[[226,281],[139,367]],[],[],[114,237],"k"],
+  ["燕尾滩","ahk","h",[["A","a"]],[[168,335],[163,423]],[],[],[257,318],"b"],
+  ["铃铛岛","kcg+","c",[["A","k"]],[[189,216],[281,299]],[],[],[243,416],"j"],
+  ["风筝桥","gbj+","bd",[["A","g"]],[[215,256],[259,332],[125,286]],[],[],[230,416],"f"],
+  ["芽芽岛","","",[["G","a"]],[],[[158,243,"G"]],[],[132,394],"l"],
+  ["双瓣池","","",[["G","a"]],[],[[188,246,"G"],[123,296,"G"]],[],[144,399],"b"],
+  ["风铃草","","",[["G","e"]],[],[[234,250,"G"],[278,341,"G"],[179,348,"G"]],[],[98,331],"d"],
+  ["花间灯","je","",[["A","j"],["G","l"]],[[258,326]],[[131,351,"G"]],[],[160,216],"a"],
+  ["含羞草","","",[["G","f"]],[],[[246,405,"G"],[281,239,"G"],[270,305,"G"],[158,333,"G"]],[],[169,248],"g"],
+  ["绿邮差","ek+","",[["A","e"],["G","h"]],[[210,309],[110,347]],[[285,355,"G"],[177,416,"G"]],[],[131,264],"g"],
+  ["叶脉桥","cgk","g",[["G","a"],["A","c"]],[[278,284],[213,405]],[[195,223,"G"]],[],[166,328],"l"],
+  ["浮萍湾","","",[["G","f"]],[],[[273,314,"G"],[295,215,"G"],[164,356,"G"],[204,415,"G"]],[],[131,262],"g"],
+  ["蔷薇角","jdh+","bd",[["G","a"],["A","j"]],[[267,255],[274,396]],[[200,219,"G"],[189,325,"G"]],[],[107,354],"l"],
+  ["萤火庭","lgbk+","bfg",[["G","i"],["A","l"]],[[189,358],[271,351],[127,240]],[[119,325,"G"]],[],[249,239],"h"],
+  ["午睡滩","kd","",[["A","f"],["A","k"]],[[194,274]],[],[[247,374]],[124,320],"j"],
+  ["弯月礁","jcf","bc",[["A","j"]],[[127,366],[306,269]],[],[[128,292]],[214,361],"i"],
+  ["捉迷藏","dkf+","ijk",[["A","d"]],[[130,361]],[],[[257,275],[194,409]],[183,235],"e"],
+  ["蝴蝶湾","iea","be",[["A","i"],["A","k"]],[[230,390],[200,225]],[],[[168,345],[107,312]],[119,408],"h"],
+  ["静音桥","bhk+","egh",[["A","b"]],[[220,397],[120,403]],[],[[227,295]],[112,291],"a"],
+  ["闭眼岛","","",[["G","h"]],[],[[206,332,"G"],[287,351,"G"],[160,402,"G"],[265,281,"G"]],[[106,363]],[105,282],"g"],
+  ["薄荷糖","fbi","b",[["A","f"],["G","j"]],[[285,288],[163,325],[164,234]],[[173,411,"G"]],[[110,281]],[262,394],"k"],
+  ["悄悄话","khd+","chj",[["A","k"]],[[151,414],[272,336]],[],[[247,241],[148,305]],[167,228],"l"],
+  ["松针角","aheg+","beh",[["A","a"]],[[213,398],[294,375]],[],[[209,290],[182,230]],[102,293],"l"],
+  ["晚安曲","jebg+","abei",[["A","j"]],[[169,376],[258,227],[277,364]],[],[[107,294],[154,235]],[195,298],"k"],
+  ["初雪港","jd","",[["I","f"],["A","j"]],[[132,383],[238,384,"ice",1]],[],[],[236,271],"g"],
+  ["小冰屋","eb+","",[["A","e"],["I","g"]],[[269,222],[296,327,"ice",1]],[],[],[180,216],"h"],
+  ["留声机","bh","",[["A","b"],["I","d"]],[[233,407],[199,300],[242,220,"plain",1]],[],[],[128,415],"e"],
+  ["糖霜塔","ahl","hk",[["A","a"],["I","d"]],[[108,251],[143,362],[210,237,"ice",1]],[],[],[223,373],"e"],
+  ["蓝丝带","kcg+","cl",[["I","i"],["A","k"]],[[184,229],[292,298],[152,367,"plain",1]],[],[[250,405]],[96,221],"j"],
+  ["雪绒花","","",[["G","h"],["I","l"]],[[206,237,"ice",1]],[[288,369,"G"],[154,284,"G"]],[],[207,377],"g"],
+  ["冷暖流","fjb","j",[["I","c"],["A","f"],["G","l"]],[[250,390],[130,260],[222,298,"plain",1]],[[272,221,"G"]],[],[151,368],"a"],
+  ["雾凇坡","ilf+","el",[["I","d"],["A","i"]],[[110,378],[164,310],[259,278,"ice",1]],[],[[213,399]],[296,416],"c"],
+  ["玻璃海","ceik+","beil",[["A","c"],["I","h"]],[[286,322],[94,415],[200,273,"plain",1]],[],[],[100,330],"g"],
+  ["极光岸","ghld+","ehl",[["I","c"],["A","g"]],[[120,345],[144,243],[248,276,"ice",1]],[],[[283,383]],[208,387],"b"],
+  ["穿山洞","ke>jd+","",[["A","k"]],[[280,292],[133,375]],[],[],[189,316],"l"],
+  ["跳跳鱼","bh>le","",[["A","b"]],[[208,345],[216,259]],[],[],[122,297],"a"],
+  ["两扇门","gf>ck+","j",[["A","g"]],[[183,218]],[],[[179,418]],[302,252],"h"],
+  ["远方信","jl>ci","",[["A","f"],["A","j"]],[[185,389],[214,271]],[],[[148,304]],[282,344],"k"],
+  ["回环岛","ah>fk+","b",[["A","a"]],[[197,394],[136,288],[122,370]],[],[],[227,281],"l"],
+  ["水手结","fb>ke","",[["A","f"],["G","g"]],[[207,226],[158,327]],[[248,371,"G"]],[],[263,297],"h"],
+  ["岔路口","dk>hcj+","bc",[["A","d"]],[[273,229],[239,316],[190,248]],[],[],[100,236],"e"],
+  ["风之眼","le>bg+","c",[["A","l"]],[[184,272],[260,328]],[],[[278,235]],[182,393],"a"],
+  ["灯笼鱼","ia>khc","hl",[["I","g"],["A","i"]],[[180,424],[252,230],[177,334,"ice",1]],[],[],[302,308],"f"],
+  ["折纸船","ag>jek+","bce",[["A","a"]],[[144,268],[240,330],[124,345]],[],[[204,227]],[224,417],"l"],
+  ["烛芯湾","","",[["R","i"]],[],[[118,396,"R"]],[],[188,275],"h"],
+  ["暖橘滩","","",[["R","a"]],[],[[169,223,"R"],[134,310,"R"]],[],[202,337],"b"],
+  ["春日信","","",[["G","a"],["R","b"]],[],[[202,225,"G"],[122,294,"R"]],[],[300,283],"l"],
+  ["接力棒","","",[["R","f"],["G","h"]],[],[[283,303,"R"],[265,367,"G"],[141,302,"R"]],[],[129,375],"g"],
+  ["烤栗子","fa+","",[["R","d"],["A","f"]],[[146,232]],[[233,344,"R"],[289,283,"R"]],[],[96,348],"c"],
+  ["向日葵","","",[["G","e"],["R","l"]],[],[[225,386,"G"],[247,297,"G"],[166,323,"R"],[213,226,"R"]],[],[109,259],"f"],
+  ["焰尾鸟","kdh","d",[["R","b"],["G","f"],["A","k"]],[[129,313],[292,308]],[[213,275,"R"],[203,372,"G"]],[[126,227]],[127,393],"c"],
+  ["焰火节","","",[["R","c"],["G","i"]],[],[[263,317,"G"],[279,246,"R"],[155,304,"G"],[212,370,"R"],[105,364,"G"]],[],[294,401],"h"],
+  ["枫叶船","jc>el+","",[["G","a"],["R","h"],["A","j"]],[[202,245],[276,274]],[[128,282,"G"],[132,368,"R"]],[],[229,369],"b"],
+  ["四季轮","dagk+","agj",[["A","d"],["R","e"],["G","l"]],[[265,395],[155,397]],[[158,293,"R"],[131,235,"G"],[265,326,"R"]],[],[232,223],"f"],
+  ["十字星","agjd","gj",[["A","a"]],[[195,314,"cross"]],[],[],[255,258],"l"],
+  ["交汇点","bhke+","fhk",[["A","b"]],[[194,313,"cross"],[139,406]],[],[],[281,242],"a"],
+  ["剪刀礁","keib","eil",[["A","k"]],[[150,333,"cross"],[257,293]],[],[],[110,219],"j"],
+  ["蝴蝶结","lfib+","dfi",[["A","l"]],[[164,311,"cross"],[257,417]],[],[[270,286]],[232,216],"a"],
+  ["万花筒","ah>ke","",[["A","a"]],[[162,324,"cross"]],[],[],[163,224],"b"],
+  ["双鱼座","gcke","ck",[["A","g"],["I","i"]],[[279,292,"cross"],[299,375],[99,315],[229,414,"ice",1]],[],[],[199,210],"j"],
+  ["折扇港","dk>bi+","a",[["A","d"]],[[161,291,"cross"],[159,391]],[],[[101,250]],[239,329],"e"],
+  ["斜纹布","jdhlf+","bdehl",[["A","j"]],[[202,313,"cross"],[283,309],[128,343]],[],[],[132,214],"k"],
+  ["捕梦网","ejch+","cjk",[["G","b"],["A","e"]],[[252,335,"cross"],[177,379],[208,232]],[[291,272,"G"]],[[115,279]],[297,396],"a"],
+  ["织星台","ag>jdhb+","cdhk",[["A","a"]],[[211,329,"cross"],[133,391],[293,317]],[],[[124,295]],[223,241],"l"],
+  ["镜中月","jb","",[["M","j"]],[[309,369,"moon"]],[],[],[283,290],"k"],
+  ["两片云","lfa","efi",[["M","l"]],[[123,347,"moon"],[164,244]],[],[],[211,396],"k"],
+  ["小北斗","ch+","di",[["M","c"]],[[150,348,"moon"],[252,377]],[],[[289,279]],[210,231],"b"],
+  ["月光梯","hld","jl",[["M","h"]],[[250,383,"moon"],[143,244],[270,210]],[],[],[193,325],"i"],
+  ["玻璃鲸","kd>if+","ej",[["M","k"]],[[252,291,"moon"],[266,415]],[],[],[147,332],"l"],
+  ["水仙花","jcl","c",[["G","h"],["M","j"]],[[225,294,"moon"],[115,232]],[[153,415,"G"]],[],[299,239],"g"],
+  ["看不见","hbe+","bdi",[["M","h"]],[[177,386,"moon"],[266,232]],[],[[274,351]],[114,321],"g"],
+  ["银雪桥","kdhb+","dh",[["I","a"],["M","k"]],[[244,294,"moon"],[213,375],[135,266,"ice",1]],[],[],[128,402],"l"],
+  ["另一个我","kd>ai+","f",[["M","k"]],[[117,325,"cross"],[292,287,"moon"]],[],[[195,361]],[265,413],"j"],
+  ["双生月","bhkd+","cghk",[["M","b"]],[[190,269,"cross"],[180,362,"moon"],[113,390]],[],[[276,357]],[291,248],"a"],
+  ["拾贝滩","","",[["G","d"],["R","l"]],[],[[141,228,"R"],[241,229,"G"],[277,373,"G"]],[],[303,277],"a"],
+  ["睡莲塘","","",[["G","d"],["R","f"]],[],[[226,306,"G"],[253,217,"R"],[291,316,"G"],[140,266,"R"]],[[190,383],[117,407]],[296,404],"c"],
+  ["燃冰港","le","",[["I","f"],["R","j"],["A","l"]],[[174,265],[270,264],[167,344,"ice",1]],[[292,339,"R"]],[],[254,415],"i"],
+  ["三角帆","giae+","acfi",[["A","g"],["A","j"]],[[107,306],[164,219]],[],[[283,303]],[195,294],"h"],
+  ["小夜曲","jf>kc+","",[["G","b"],["A","j"],["I","l"]],[[212,400],[145,267],[130,361,"ice",1]],[[279,254,"G"]],[[225,325]],[302,324],"a"],
+  ["光之瀑","dickg","bcfik",[["A","d"]],[[182,407,"cross"],[199,318],[185,233]],[],[[134,354]],[276,260],"e"],
+  ["柠檬冰","bh+","",[["A","b"],["G","c"],["R","g"],["I","l"]],[[225,388],[143,234,"ice",1]],[[246,246,"R"],[99,316,"G"]],[],[113,407],"f"],
+  ["倒影池","hc>jf+","",[["M","h"],["R","k"]],[[158,236,"moon"],[273,390]],[[161,401,"R"]],[[296,300]],[283,223],"l"],
+  ["失落岛","cigb+","gik",[["A","c"],["I","d"]],[[217,273,"cross"],[176,387],[277,373],[134,247,"ice",1]],[],[],[98,407],"e"],
+  ["潮汐钟","ile>chb+","fghl",[["A","i"]],[[88,351],[161,276],[244,246],[216,354]],[],[[106,223]],[295,375],"j"],
+  ["归航日","jk>ei+","",[["A","j"],["G","l"]],[[234,389]],[[125,315,"G"]],[],[300,314],"a"],
+  ["候鸟湾","acif","cegi",[["M","a"],["I","k"]],[[176,250,"moon"],[275,392],[131,337,"ice",1]],[],[],[273,234],"j"],
+  ["老朋友","","",[["G","d"],["R","f"],["I","h"]],[[144,410,"ice",1]],[[303,403,"G"],[219,418,"R"],[259,325,"R"],[276,258,"G"],[97,346,"G"]],[],[106,251],"c"],
+  ["鲸尾礁","aike+","dik",[["A","a"]],[[120,344,"cross"],[110,414],[200,313]],[],[[234,245]],[234,386],"l"],
+  ["天光井","je>ch+","",[["I","g"],["M","j"]],[[242,339,"cross"],[153,231,"moon"],[134,324,"ice",1]],[],[[287,221]],[205,419],"f"],
+  ["贝壳信","dkgc","bgk",[["A","d"],["G","f"],["R","i"]],[[162,281],[246,418],[277,273]],[[287,349,"R"],[223,326,"G"]],[],[105,376],"j"],
+  ["追光者","jcf>alh+","cdgl",[["A","j"]],[[190,243],[305,274],[179,398]],[],[[259,403]],[218,324],"k"],
+  ["北辰岛","kdifb+","defgi",[["A","k"],["I","l"]],[[229,246,"cross"],[201,408],[282,403],[184,329,"plain",1]],[],[[107,243]],[122,411],"a"],
+  ["星河口","ea>jch+","c",[["M","e"],["G","g"],["R","k"]],[[123,236,"moon"],[184,288],[252,266]],[[185,403,"R"],[254,375,"G"]],[[302,333]],[98,324],"l"],
+  ["百岛灯塔","ag>jbfl+","bcdf",[["A","a"],["I","h"]],[[184,307,"cross"],[107,344],[245,248],[279,334],[214,396,"ice",1]],[],[[183,243]],[129,264],"i"]
+];
+if(typeof module!=="undefined"&&module.exports)module.exports=Charts;
+
+</script>
+  <script>
+// The same twelve moorings are used by the chart maker, the hints and the game.
+// The tide shifts their positions from bay to bay. A chart is fixed for a replay.
+const Voyage=(()=>{
+  const seas=[
+    ['启航湾','天线相碰，牵起第一束光。'],
+    ['铃兰花园','和芽芽牵手，按花苞的号码开花。'],
+    ['午睡群礁','河豚怕光，绕开它们再点灯。'],
+    ['霜晶海','冰电融合，留住一盏灯。'],
+    ['穿风群岛','一对星门，把光送到另一岸。'],
+    ['焰火花港','找火仔开红花，找芽芽开绿花。'],
+    ['织星海','用两段光，在星纹处打个结。'],
+    ['月镜湖','星宝的倒影也能点灯。'],
+    ['潮汐迷宫','先安排好留下的光，再想最后一笔。'],
+    ['鲸歌之海','把一路带来的光，送回灯塔湾。']
+  ];
+  function dock(id,level) {
+    const i=id.charCodeAt(0)-97;
+    const [x,y]=[[77,189],[155,164],[245,164],[323,189],[348,267],[348,365],
+      [323,442],[245,467],[155,467],[77,442],[52,365],[52,267]][i];
+    const phase=level*1.87+i*3.45;
+    return {x:Math.round(x+10*Math.sin(phase)),y:Math.round(y+9*Math.cos(phase*1.29))};
+  }
+  const reflect=pt=>({x:400-pt.x,y:pt.y});
+  const positions=['左上角','上岸偏左','上岸偏右','右上角','右岸偏上','右岸偏下',
+    '右下角','下岸偏右','下岸偏左','左下角','左岸偏下','左岸偏上'];
+  const opposite='dcbalkjihgfe';
+const questions=`
+这块浮板能滑到海面上了！
+从谁那里拉出的光更直？
+两盏灯，拐一次弯。
+点着灯，滑到金铃旁。
+挑一根桩，让光画出风筝。
+
+芽芽的绿光能叫醒花苞吗？
+花苞上的数字是什么？
+怎样用一束光弹出三个音？
+开花之后，换条线试试。
+花开到一半，能不能往回扫？
+把花香送到金铃旁。
+叶脉也会拐弯。
+绕着芽芽，轻轻画个扇面。
+哪朵花离铃最远？
+花开了，再织一张光网。
+
+嘘，让河豚再睡一会儿。
+贴着影子，还是绕开它？
+哪根桩能绕出安静的路？
+两个起点，哪一侧更安静？
+留一道缝给河豚睡觉。
+花要光，河豚要阴凉。
+花开过的地方还需要光吗？
+两道影子之间有条路。
+让弯折处也避开河豚。
+给河豚留两张小小的床。
+
+哪盏灯只听冰晶的声音？
+冻住一颗，再去敲铃。
+三盏普通灯，冰晶该给谁？
+把不顺路的灯留给冰。
+先想敲铃前的最后一段。
+花瓣和冰晶，谁先谁后？
+花开、冰结，再扬帆。
+冰线也要避开河豚。
+把一段光留在半空中。
+最冷的海面也能发光。
+
+带着光，滑进一扇星门。
+从另一扇门出来会怎样？
+门与门之间，有光吗？
+可以从另一头进门。
+把两盏灯串在门的同一侧。
+花香能穿过两座岛。
+出门后，到哪里转弯？
+让星门跨过河豚的梦。
+冰晶留在门外就好。
+把一条光折成两条航线。
+
+红花在等火仔。
+用一束暖光烘开两朵花。
+红花和绿花喜欢谁？
+火仔还会等你回来。
+开花的线能敲铃吗？
+绿光和红光，换几次就够了？
+哪一朵花藏在影子边？
+让五朵花轮流绽开。
+星门那头也有花香。
+谁来点亮花丛里的灯？
+
+一盏星纹灯，要两束光。
+看看哪两段光能在这里相遇。
+光线自己能给自己打结吗？
+在河豚身边系个蝴蝶结。
+让门两边的光交叉。
+把交点留给星纹灯。
+交点能离星门多远？
+从哪一侧穿回织好的光里？
+一边开花，一边织网。
+把结系在星门两侧。
+
+星宝在水里还有一束光。
+月牙灯只认倒影。
+河豚会看见倒影吗？
+一根桩，水里也有一根。
+穿过星门，倒影去了哪里？
+绿花要真光，月牙要倒影。
+给两条光都留好路。
+冰晶和倒影可以一起亮吗？
+从门的两头穿过同一个结。
+倒影点月牙，实线织星纹。
+
+三枚彩贝像花一样打开。
+花苞之间躲着两个瞌睡虫。
+让火花和雪花一起开。
+试着从铃铛往回看。
+星门、花苞，谁能留住光？
+绕开河豚，再穿过自己的光。
+两种花色，一盏雪花灯。
+星门后面，哪一边是真光？
+留一颗冰，系一个结。
+听四盏灯一起报时。
+
+最后一片海，闻起来像春天。
+候鸟和倒影走不同的路。
+老朋友们都来送行了。
+鲸尾藏在两条相遇的航线里。
+星门、倒影，和一道冰。
+开完花，把灯光折成信封。
+把最短的一段留给谁？
+哪一颗星不在航线上？
+把花开在两片星空之间。
+让一百座岛的光连成一片。
+`.trim().split(/\n+/);
+  const memories=[
+    '浮板上的第一道浪花。','原来光线也有顺风的时候。','这条航线，像一只燕子。','叮！金铃把光送到了鲸背上。','风筝飞过了整个启航湾。',
+    '小鲸闻见了铃兰的香气。','沿着光，海面开出一串花。','花开过，就会记住这束光。','换了伙伴，花瓣依然亮着。','一座海上的花园，送给你。',
+    '小鲸醒了，河豚还在做梦。','光线的缝隙里，睡着一颗小刺球。','刚好绕开一个长长的哈欠。','一声很轻很轻的叮。','这一片海，终于能睡个好觉了。',
+    '把一束光藏进了冰里。','冰晶里有一颗小太阳。','小鲸呼出的雾，结成了雪。','再远的光也能停下来等你。','北方的天空亮起了极光。',
+    '另一头的浪花还没落下。','走过一扇门，光就有了两端。','两片海之间，只有一步远。','海风抄了一条近路。','纸船穿过星门，捎来一封信。',
+    '火仔送来一小朵晚霞。','海面上多了一点暖色。','花苞合奏了一支小曲。','小鲸把烟火藏进了梦里。','春天和秋天在这里相遇了。',
+    '一个小小的结，系住了两束光。','光织出了一张会发亮的网。','原来线也能给自己打蝴蝶结。','星星落在了交点上。','这片海，织成了小鲸的星空。',
+    '水里的星星也醒了。','另一边，有人和你同时抵达。','倒影把光带去了对岸。','湖面轻轻翻了个身。','天上水下，升起了两轮月亮。',
+    '这一段旋律，有些耳熟。','花、冰晶和海风都记得你。','远方的灯塔回了一道光。','沿着鲸歌，已经能看见家了。','潮汐钟响了，最后十座岛就在前面。',
+    '第一座岛已经在向你招手了。','小鲸记住了你走过的航线。','海风把朋友们的声音送到了。','再过一道海峡，就是灯塔湾。','鲸歌从海的尽头传了回来。'
+  ];
+  function advice(level,b){
+    const {flowers,cold,mirror,cross,danger,posts,bell,gates,lamps}=b;
+    const watch=[],tryIt=[];
+    if(flowers.length){
+      watch.push('花苞上的数字是开放顺序，亮过的会一直开着。');
+      tryIt.push((flowers.some(f=>f.type===1)?'火仔开红花，芽芽开绿花。':'碰芽芽，让绿线扫过下一朵花。')+
+        (lamps.length?'花开齐后再换伙伴。':'光线可以来回扫。'));
+    }
+    if(cold){
+      watch.push(lamps.some(l=>l.kind==='ice')?'蓝色雪花灯需要结冰。':'找出没法跟其他灯排成一线的那盏。');
+      tryIt.push('小闪和阿冰碰天线，只会冻住第一盏碰到的普通灯或雪花灯。');
+    }
+    if(mirror){
+      watch.push('星宝会在水面另一边投出一条左右相反的虚线。');
+      tryIt.push('月牙灯只认倒影。瞄准它在中线另一边对应的位置。');
+    }
+    if(cross){
+      watch.push('星纹灯需要两段实线在灯芯上交叉。');
+      tryIt.push('先固定穿过星纹的一段，再从另一侧横穿它。');
+    }
+    if(gates.length){
+      watch.push('两扇星门之间没有光，只有门外的两段能照亮灯。');
+      tryIt.push('带着点灯的光进门，连人带线一起传送。走回门边能解除。');
+    }
+    if(danger.length){
+      watch.push('只要河豚碰到光，它就会鼓起来，等光移开才肯睡。');
+      tryIt.push('红线移开就能继续。'+(posts.length?'若光已经挂住，回到桩旁取下它。':'试着从河豚的另一侧照过去。'));
+    }
+    if(bell){
+      watch.push('过关时你要站在金铃旁边。');
+      tryIt.push('从铃铛往回看，最后一段光可以穿过哪盏灯？');
+    }
+    if(posts.length){
+      watch.push('铜桩可以把当前这段光固定住。');
+      tryIt.push('先把一道光挂在桩上，再去点另一盏。走回原来的桩可以取下。');
+    }
+    if(!watch.length){
+      watch.push(level===5?'有了浮板，你能从水面直接穿过去。':'延长两盏灯之间的直线，看看会经过谁。');
+      tryIt.push('和同色伙伴碰天线，再滑到灯的另一侧，让光线穿过灯芯。');
+    }
+    return [questions[level-5],watch.slice(0,2).join(''),tryIt.slice(0,3).join(''),memories[Math.floor(level/10)*5+level%5]];
+  }
+  function read(chart,level,hero=0){
+    const [name,route,pegs,friends,lights,blooms,fish,star,spawn]=chart;
+    const flip=hero===2,place=pt=>flip?reflect(pt):pt;
+    const at=id=>place(dock(id,level)),point=([x,y])=>place({x,y});
+    const label=id=>positions[(flip?opposite[id.charCodeAt(0)-97]:id).charCodeAt(0)-97];
+    const codes=route.replace(/[>+]/g,''),gate=route.indexOf('>');
+    const type={A:hero,I:2-hero,R:1,G:3,M:4};
+    const mates=friends.map(([ch,id])=>({...at(id),type:type[ch]}));
+    const posts=[...pegs].map(at);
+    const gates=gate>0?[at(route[gate-1]),at(route[gate+1])]:[];
+    const bell=route.endsWith('+')?at(codes.at(-1)):null;
+    const lamps=lights.map(pt=>({...point(pt),kind:pt[2]||'plain'}));
+    const flowers=blooms.map(pt=>({...point(pt),type:type[pt[2]]}));
+    const danger=fish.map(point);
+    const mirror=friends.some(([ch])=>ch==='M');
+    const cold=friends.some(([ch])=>ch==='I');
+    const cross=lamps.some(l=>l.kind==='cross');
+    const routeWords=[...codes].filter((id,i)=>i!==gate).map(label);
+    const notes=[];
+    if(flowers.length)notes.push('按花号，用'+flowers.map(f=>f.type===1?'红':'绿').join('、')+'线扫花');
+    if(cold){
+      const target=lamps[lights.findIndex(l=>l[3])];
+      const position=(target.x<164?'左':target.x>236?'右':'中')+(target.y<270?'上':target.y>360?'下':'部');
+      notes.push('找'+(hero===0?'阿冰':'小闪')+'冻住'+(target.kind==='ice'?'雪花灯':position+'的灯'));
+    }
+    if(codes)notes.push('从'+routeWords.join(' → ')+(bell?'，碰铃':''));
+    const messages=advice(level,{cold,cross,mirror,gates,bell,flowers,danger,posts,lamps});
+    return {name,surf:true,color:[0,4,5,2,6,7,3,8,9,10][Math.floor(level/10)],
+      shore:[...'abcdefghijkl'].map(at),mates,posts,gates,bell,lamps,flowers,danger,mirror,
+      spawn:at(spawn),star:point(star),question:messages[0],
+      clues:[messages[1],messages[2],notes.join('。')+'。打开航线后，跟着虚线试一试。'],
+      note:messages[3],guide:{path:[...codes].map(at),gate,frost:lights.findIndex(l=>l[3])}};
+  }
+  return {seas,read,dock,reflect};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=Voyage;
+
+</script>
+  <script>
 // Plan coordinates describe the ground directly under each antenna or lens.
 // The artwork uses the same vertical offset for all light emitters.
 const Bay = (() => {
+  const offline=typeof module!=='undefined'&&module.exports;
+  const voyage=offline?require('./voyage.js'):Voyage;
+  const charts=offline?require('./charts.js'):Charts;
   const p=(x,y)=>({x,y});
   const court=(...xy)=>Array.from({length:xy.length/2},(_,i)=>p(xy[i*2],xy[i*2+1]));
   const levels=[
@@ -329,6 +689,8 @@ const Bay = (() => {
       note:'小鲸听见了整片海湾的歌声。'
     }
   ];
+  const first=levels.length;
+  charts.forEach((row,i)=>levels.push(voyage.read(row,i+first)));
   const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
   const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
   function closest(pt,a,b){
@@ -345,6 +707,12 @@ const Bay = (() => {
     return {q:best,d};
   }
   const copy=state=>({...state,player:{...state.player},pins:[...state.pins]});
+  const touches=(pt,segments,r=19)=>segments.some(([a,b])=>dist(pt,closest(pt,a,b))<=r);
+  function crossed(pt,segments){
+    const hit=segments.filter(([a,b])=>dist(pt,closest(pt,a,b))<=19);
+    return hit.some(([a,b],i)=>hit.slice(i+1).some(([c,d])=>
+      Math.abs((a.x-b.x)*(c.y-d.y)-(a.y-b.y)*(c.x-d.x))>.32*dist(a,b)*dist(c,d)));
+  }
   class Room {
     constructor(level,hero=0,notify=()=>{}) {
       this.level=level;
@@ -355,39 +723,83 @@ const Bay = (() => {
       // from opposite banks. Later, each hero pairs differently on a fixed map.
       const mirror=hero===2&&level<3;
       const place=v=>mirror?p(400-v.x,v.y):p(v.x,v.y);
-      this.board={...map,shore:map.shore.map(place),lamps:map.lamps.map(place),posts:map.posts.map(place),
+      this.board=map.surf?voyage.read(charts[level-first],level,hero):
+        {...map,shore:map.shore.map(place),lamps:map.lamps.map(place),posts:map.posts.map(place),
         mates:map.mates.map(m=>({...place(m),type:mirror?2:m.type})),
         star:place(map.star),spawn:place(map.spawn)};
-      if(hero===2&&!mirror)this.board.spawn.x=400-map.spawn.x;
-      this.state={player:{...this.board.spawn},anchor:-1,pins:[],frozen:-1,pearl:false,inside:'',won:false};
+      if(!map.surf&&hero===2&&!mirror)this.board.spawn.x=400-map.spawn.x;
+      this.state={player:{...this.board.spawn},anchor:-1,pins:[],frozen:-1,pearl:false,inside:'',won:false,bloom:0};
+      this.hooks=[...this.board.posts,...(this.board.gates||[])];
+      this.stations=[...this.board.mates,...this.hooks];
+      this.blocked=false;
       this.history=[];
       this.lights=map.lamps.map(()=>false);
     }
     get buddy(){return this.board.mates[this.state.anchor];}
-    get mixed(){return !!this.buddy&&this.hero!==this.buddy.type;}
+    get mixed(){return this.buddy?.type===2-this.hero;}
+    get garden(){return this.buddy?.type===1||this.buddy?.type===3;}
+    get moon(){return this.buddy?.type===4;}
+    get lampBeam(){return this.buddy&&!this.garden&&!this.mixed;}
+    get atBell(){return !this.board.bell||dist(this.state.player,this.board.bell)<32;}
+    get total(){return this.lights.length+(this.board.flowers?.length||0)+(this.board.bell?1:0);}
+    get score(){return this.state.bloom+this.lights.filter(Boolean).length+(this.board.bell&&this.atBell&&this.lampBeam?1:0);}
     get line(){
-      return this.buddy?[this.buddy,...this.state.pins.map(i=>this.board.posts[i]),this.state.player]:[];
+      return this.buddy?[this.buddy,...this.state.pins.map(i=>this.hooks[i]),this.state.player]:[];
     }
-    checkpoint(){
+    get segments(){
+      const ray=this.line,parts=[];
+      for(let i=1;i<ray.length;i++){
+        // Space between twin gates carries no light.
+        if(this.board.gates?.includes(ray[i-1])&&this.board.gates.includes(ray[i]))continue;
+        parts.push([ray[i-1],ray[i]]);
+      }
+      return parts;
+    }
+    get shadows(){
+      return this.moon?this.segments.map(pair=>pair.map(voyage.reflect)):[];
+    }
+    // Optional last hint. Following the player instead of a prerecorded clock
+    // makes it possible to stop, try a different solution, or undo at any time.
+    get waypoint(){
+      if(!this.board.surf||this.state.won)return null;
+      const b=this.board,s=this.state,{path,gate,frost}=b.guide;
+      const next=b.flowers[s.bloom];
+      if(next)return this.buddy?.type===next.type?next:b.mates.find(v=>v.type===next.type);
+      if(frost>=0&&s.frozen!==frost)return this.mixed?b.lamps[frost]:b.mates.find(v=>v.type===2-this.hero);
+      if(!path.length)return null;
+      const ray=this.line;
+      for(let i=0;i<ray.length-1;i++){
+        if(!path[i]||dist(path[i],ray[i])>1)return path[0];
+      }
+      const n=Math.max(0,ray.length-1);
+      return n===gate?path[n+1]:path[n]||path[0];
+    }
+    checkpoint(snapshot=this.state){
       if(this.state.won)return;
       const prev=this.history.at(-1);
-      if(prev&&prev.anchor===this.state.anchor&&prev.frozen===this.state.frozen&&prev.pearl===this.state.pearl&&
-          prev.pins.join()===this.state.pins.join()&&dist(prev.player,this.state.player)<2)return;
-      this.history.push(copy(this.state));
+      if(prev&&prev.anchor===snapshot.anchor&&prev.frozen===snapshot.frozen&&prev.pearl===snapshot.pearl&&
+          prev.bloom===snapshot.bloom&&prev.pins.join()===snapshot.pins.join()&&dist(prev.player,snapshot.player)<2)return;
+      this.history.push(copy(snapshot));
       if(this.history.length>60)this.history.shift();
     }
     undo(){
       if(!this.history.length)return false;
       this.state=this.history.pop();
-      this.lights=this.board.lamps.map((lamp,i)=>this.state.frozen===i||nearest(lamp,this.line).d<=19);
+      this.beforeContact=null;
+      this.lights=this.board.surf?this.readSignal():this.board.lamps.map((lamp,i)=>this.state.frozen===i||nearest(lamp,this.line).d<=19);
       return true;
     }
     step(seconds,dx,dy) {
       if(this.state.won||(!dx&&!dy))return;
-      const d=Math.hypot(dx,dy),length=Math.min(1,d)*seconds*132;
+      const d=Math.hypot(dx,dy),length=Math.min(1,d)*seconds*(this.board.surf?162:132);
       const subdivisions=Math.max(1,Math.ceil(length/3));
       for(let k=0;k<subdivisions&&!this.state.won;k++){
         const a=this.state.player, goal=p(a.x+dx/d*length/subdivisions,a.y+dy/d*length/subdivisions);
+        if(this.board.surf){
+          // The float glides over the whole lagoon, including the sandy fringe.
+          this.state.player=p(clamp(goal.x,30,370),clamp(goal.y,154,490));
+          this.sail();continue;
+        }
         const {q,d:r}=nearest(goal,this.board.shore);
         // Round ends and a sliding shoreline keep walking forgiving on touch.
         const pier=this.board.pier&&nearest(goal,this.board.pier);
@@ -436,21 +848,84 @@ const Bay = (() => {
         this.send('freeze',b.lamps[i]);
       }
       if(s.frozen!==-1)on[s.frozen]=true;
+      this.update(on);
+    }
+    readSignal(){
+      const b=this.board,s=this.state,ray=this.segments,reflected=this.shadows;
+      this.blocked=b.danger.some(f=>touches(f,ray,22)||touches(f,reflected,22));
+      return b.lamps.map((lamp,i)=>{
+        if(s.frozen===i)return true;
+        if(!this.lampBeam||this.blocked||lamp.kind==='ice')return false;
+        if(lamp.kind==='moon')return touches(lamp,reflected);
+        if(lamp.kind==='cross')return crossed(lamp,ray);
+        return touches(lamp,ray)||touches(lamp,reflected);
+      });
+    }
+    sail(){
+      const b=this.board,s=this.state,n=b.mates.length,m=b.posts.length;
+      const k=this.stations.findIndex(o=>dist(o,s.player)<27);
+      if(k<0){
+        if(s.inside!==''&&dist(this.stations[s.inside],s.player)>40)s.inside='';
+        if(this.stations.every(o=>dist(o,s.player)>40))this.beforeContact=copy(s);
+      }else if(s.inside!==k){
+        if(this.beforeContact)this.checkpoint(this.beforeContact);
+        this.beforeContact=null;s.inside=k;
+        if(k<n){
+          s.anchor=k;s.pins=[];
+          this.send(this.garden?'garden':this.mixed?'cold':this.moon?'mirror':'join',this.buddy);
+        }else if(this.lampBeam){
+          const pin=k-n,old=s.pins.indexOf(pin);
+          if(old>=0){
+            // Taking a gate down also takes down its other end.
+            s.pins.length=pin<m?old:s.pins.findIndex(i=>i>=m);
+            this.send('unpin',this.hooks[pin]);
+          }else if(pin>=m){
+            const exit=m+1-(pin-m);
+            s.pins.push(pin,exit);s.player={...this.hooks[exit]};s.inside=n+exit;
+            this.send('gate',s.player);
+          }else {s.pins.push(pin);this.send('pin',this.hooks[pin]);}
+        }else if(!this.buddy)this.send('bare',this.stations[k]);
+      }
+      const ray=this.segments;
+      if(!s.pearl&&(touches(b.star,ray)||touches(b.star,this.shadows))){
+        s.pearl=true;this.send('star',b.star);
+      }
+      const blocked=this.blocked,on=this.readSignal();
+      if(this.blocked&&!blocked)this.send('shh',s.player);
+      if(!this.blocked&&this.garden){
+        const next=b.flowers[s.bloom];
+        if(next&&next.type===this.buddy.type&&touches(next,ray,22)){
+          s.bloom++;this.send('bloom',next);
+        }
+      }
+      if(!this.blocked&&this.mixed){
+        const hit=b.lamps.map((l,i)=>({l,i})).filter(({l})=>['plain','ice'].includes(l.kind)&&touches(l,ray))
+          .sort((a,b)=>dist(a.l,this.buddy)-dist(b.l,this.buddy))[0];
+        if(hit){
+          if(s.frozen>=0)on[s.frozen]=false;
+          s.frozen=hit.i;on[hit.i]=true;s.anchor=-1;s.pins=[];
+          this.send('freeze',hit.l);
+        }
+      }
+      this.update(on);
+    }
+    update(on){
+      const b=this.board,s=this.state;
       on.forEach((lit,i)=>{
         if(lit&&!this.lights[i]&&i!==s.frozen)this.send('light',b.lamps[i]);
         if(!lit&&this.lights[i])this.send('out',b.lamps[i]);
       });
       this.lights=on;
-      if(on.every(Boolean)&&!s.won){s.won=true;this.send('win',p(200,80));}
+      if(this.score===this.total&&!this.blocked&&!s.won){s.won=true;this.send('win',p(200,80));}
     }
   }
-  return {Room,levels,dist,nearest,clamp,p};
+  return {Room,levels,dist,nearest,clamp,p,touches,seas:voyage.seas};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=Bay;
 
 </script>
   <script>
-// Painted scenery for the five bays. The same shoreline defines ground,
+// Painted scenery for the bays. The first shoreline defines ground,
 // collision and the track in the sand, so the player can read the edges.
 const Sea = (() => {
   const ink='#163755', tau=Math.PI*2;
@@ -458,7 +933,14 @@ const Sea = (() => {
     ['#2796d7','#14c0da','#53e1cf','#1ebacc','#157aa4'],
     ['#407ed1','#41a6e4','#73dce3','#2dbacb','#327fb8'],
     ['#3175ba','#38b1d2','#81e6f1','#35b8df','#2473b3'],
-    ['#534db0','#586ed7','#57aada','#4279c2','#414a9f']
+    ['#534db0','#586ed7','#57aada','#4279c2','#414a9f'],
+    ['#167eae','#0aafb9','#57dcb0','#2ebc9e','#197e98'],
+    ['#355ba5','#457dc2','#5bc3d5','#489dc1','#2d609c'],
+    ['#4c499e','#247fd0','#55d7dc','#4574d6','#443991'],
+    ['#c06483','#e38976','#ffb583','#e88779','#a35181'],
+    ['#303b8f','#5159bb','#9584e1','#796cc3','#39347c'],
+    ['#0d537d','#158b9c','#30b8ae','#248794','#144b81'],
+    ['#202456','#343b93','#456dc3','#395ba7','#271e57']
   ];
   function tools(c){
     c.lineCap='round';c.lineJoin='round';
@@ -506,7 +988,7 @@ const Sea = (() => {
   }
   function coast(c,board,width,top,bottom) {
     const {oval,path,grad,at,star,glow}=tools(c);
-    const rnd=random(88+board.color*119), L=width/2, left=200-L;
+    const rnd=random(88+board.color*119+(board.surf?board.spawn.x:0)), L=width/2, left=200-L;
     const deep=board.color===3,polar=board.color===2;
     c.fillStyle=grad(top,bottom,...water[board.color]);c.fillRect(left-2,top-2,width+4,bottom-top+4);
     c.save();c.globalAlpha=.15;
@@ -578,6 +1060,87 @@ const Sea = (() => {
       sandbar(200+.72*L,339,1.48,-1);
       if(L>540){sandbar(200+.55*L,40,.62,1);sandbar(200-.6*L,537,.72,-1);}
     }
+    if(board.surf){
+      const night=[3,6,8,10].includes(board.color),sunset=board.color===7;
+      const {glint}=tools(c);
+      if(night||polar){
+        for(let i=0;i<92;i++){
+          const x=left+rnd()*width,y=top+rnd()*(bottom-top);
+          glint(x,y,1+rnd()*4,i%4?'#fffcbd88':'#ecffffce');
+        }
+        for(let i=0;i<6;i++){
+          at(222,81,1,()=>{
+            path('M-475 -76 Q-30 226 475 -61 L475 -140 Q-30 224 -475 -144Z',
+              grad(-72,90,'#ffffff00',i%2?'#58ffeb16':'#c89bfe22','#8affed04'));
+          },-.34+i*.135);
+        }
+      }
+      if(sunset){
+        glow(184,67,153,'#fff68698');
+        oval(184,64,48,48,'#ffefad70');
+        for(let i=0;i<60;i++)oval(90+rnd()*197,70+rnd()*400,3+rnd()*16,1.1,'#fff9bd69');
+      }
+      // Slivers of reef between the floating docks. The centre stays open
+      // for the puzzle. The white foam marks the outer rim of the lagoon.
+      const rim=board.shore;
+      function loop(scale,stroke,w){
+        c.beginPath();
+        for(let i=0;i<=rim.length;i++){
+          const a=rim[i%rim.length],b=rim[(i+1)%rim.length];
+          const x=200+(a.x-200)*scale,y=315+(a.y-315)*scale;
+          const u=200+((a.x+b.x)/2-200)*scale,v=315+((a.y+b.y)/2-315)*scale;
+          if(i===0)c.moveTo(u,v);else c.quadraticCurveTo(x,y,u,v);
+        }
+        c.strokeStyle=stroke;c.lineWidth=w;c.stroke();
+      }
+      loop(1.09,'#a0faff24',63);loop(1.1,'#f7ffe938',38);
+      loop(1.195,'#ffffff6e',3);loop(1.14,'#ffffff75',2);
+      for(let i=0;i<12;i++){
+        const {x,y}=rim[i];
+        const active=[...board.mates,...board.posts,...board.gates,board.bell].some(pt=>pt&&pt.x===x&&pt.y===y);
+        if(!active){
+          for(let z=0;z<6;z++)oval(x+rnd()*38-18,y+rnd()*25-12,4+rnd()*6,2+rnd()*3,'#093f611b');
+          if((i+board.color)%3===0&&Math.hypot(board.spawn.x-x,board.spawn.y-y)>72){
+            const u=x+(x-200)*.09,v=y+(y-315)*.09;
+            oval(u,v+6,25,10,'#16437532');oval(u,v+2,26,13,polar?'#ccfaff':'#ffe293','#ddffff',2);
+            oval(u,v,21,10,night?'#9ece94':'#b4ed6e');
+            if(board.color===0)palm(u,v,.74,x<200?1:-1);
+            else if(polar){rock(u,v-4,.74);rock(u+12,v,.46);}
+            else{
+              leaves(u,v,.87,0);
+              if(night)glint(u,v-19,7,'#fff7b5');
+              else for(let j=0;j<3;j++)oval(u-8+j*8,v-6-(j%2)*6,3,3,sunset?'#fff6bd':'#ff83ad',ink,1);
+            }
+          }
+          continue;
+        }
+        at(x,y,.94+rnd()*.12,()=>{
+          oval(0,9,40,23,'#10376a55');
+          oval(0,4,42,24,null,'#ccfffde3',2);
+          oval(0,2,37,22,polar?'#84c6ec':'#cd8442',ink,2);
+          oval(0,-2,37,21,polar?'#e6ffff':'#ffe693',polar?'#bbfaff':'#ffe9bb',2);
+          oval(0,-5,30,15,polar?'#bdf7fb':night?'#9ac982':'#a9e765');
+          oval(0,-2,23,12,polar?'#fffffb':'#fff1ab');
+          const d=x>200?1:-1;
+          leaves(d*24,2,.6,d*.6);
+          oval(-23,6,3,1.5,'#dea64a');oval(-18,10,1.5,1.5,'#eeb252');
+          if(night)glint(24,9,5,'#fff8b4');
+          else star(-24,2,4.5,'#ff8660','#b0533b',.8,.4);
+        });
+      }
+      if(board.mirror){
+        c.save();c.setLineDash([5,7]);path('M200 108V511',null,'#c9eeffb3',2);c.restore();
+        for(const y of [111,507])glint(200,y,8,'#eaffff');
+      }
+      for(const [x,y,sign] of [[17,200,1],[383,198,-1],[24,479,1],[380,479,-1]]){
+        if(!rim.some(p=>Math.abs(p.x-x)<59&&Math.abs(p.y-y)<55&&[...board.mates,board.spawn].some(q=>q.x===p.x&&q.y===p.y))){
+          oval(x,y,28,14,polar?'#ccfaff':'#ffdb83','#e4ffff',2);
+          if(night){leaves(x,y,.84,sign);glint(x,y-16,6,'#ffffab');}
+          else palm(x,y,.67,sign);
+        }
+      }
+      return;
+    }
     const way=board.shore;
     const stroke=(dy,w,col)=>{
       c.beginPath();
@@ -635,18 +1198,151 @@ const Sea = (() => {
 
 </script>
   <script>
+// Floating mechanisms. The glass, centre of a flower and each portal line up
+// with the robot antennas, 49 units above the ground plane.
+const Tidepool=(()=>{
+  const {tau,ink}=Sea;
+  function mechanisms(c,game,t){
+    const s=game.state,b=game.board;
+    const {at,path,grad,glint,glow,oval,text,star}=Sea.tools(c);
+    function ripples(p){
+      oval(p.x,p.y,19,5,'#102d5c48');
+      oval(p.x,p.y,21+Math.sin(t*2),7,null,'#d6ffffab',1.5);
+    }
+    b.flowers.forEach((pt,i)=>{
+      const on=i<s.bloom,next=i===s.bloom,fire=pt.type===1;
+      const rim=fire?'#a33532':'#07654e',col=fire?'#ff7854':'#8ae95d';
+      ripples(pt);
+      at(pt.x,pt.y,1,()=>{
+        path('M0 0Q-8 -11 -4 -22T0 -45',null,ink,5.5);
+        path('M0 0Q-8 -11 -4 -22T0 -45',null,'#86dc66',2.6);
+        path('M-3 -6Q-18 -4 -18 -18Q-6 -17 -3 -6Q0 -20 13 -17Q12 -7 -3 -6','#98ed68',ink,1.6);
+        at(0,-49,.97+.04*Math.sin(2*t+i),()=>{
+          if(next){
+            const r=24+2*Math.sin(t*4);
+            oval(0,0,r,r,null,'#fff9cd',2);
+            glint(17,-16,6,'white');
+          }
+          if(on)glow(0,0,33,'#fff873');
+          if(fire&&!on)path('M0 -24 Q-10 -15 -6 -6 H7 Q9 -16 0 -24','#ffb739',rim,2);
+          for(let j=0;j<(on?6:5);j++)at(0,0,1,()=>{
+            oval(0,on?-13:-10,on?8.5:9,on?10:9,col,rim,2);
+            oval(-2,on?-18:-14,3,1.7,'#fffbd9aa');
+          },j*tau/(on?6:5));
+          oval(0,0,11,11,on?'#fff884':rim,ink,1.4);
+          if(on){glint(0,0,9,'#f38a14');glint(-14,-15,4,'#fff');}
+          else text(String(i+1),0,.6,15,'#fff',ink,1);
+        });
+      });
+    });
+    const beams=game.segments.concat(game.shadows);
+    for(const pt of b.danger){
+      const mad=Bay.touches(pt,beams,22);
+      ripples(pt);
+      at(pt.x,pt.y-49+Math.sin(2*t)*2,mad?1.14:1,()=>{
+        if(mad)glow(0,0,37,'#ff5649');
+        path('M-14 -4Q-31 -17 -25 2Q-30 17 -12 7','#a380da',ink,2);
+        for(let j=0;j<8;j++)at(0,0,1,()=>path('M-5 -11L0 -22 6 -12Z',mad?'#ffad64':'#c894ff',ink,2),j*tau/8);
+        oval(0,0,17,16,grad(-16,16,mad?'#ffae7c':'#c99ffc',mad?'#e95c5a':'#8962cf'),ink,2);
+        oval(0,6,13,8,mad?'#ffcdc0':'#ecd5ff');
+        path(mad?'M-11 -5 -5 -2M6 -2 12 -5':'M-11 -3q4 5 7 0M5 -3q4 5 7 0',null,ink,2.5);
+        oval(1,5,2.6,mad?3.6:2,ink);
+        text(mad?'!':'z',18,-17,15,mad?'#ffcd48':'#fff',ink,3);
+      });
+    }
+    b.gates.forEach((pt,i)=>{
+      const active=s.pins.includes(b.posts.length+i);
+      at(pt.x,pt.y,1,()=>{
+        path('M-14 2L-10 -30H10L14 2Q0 8 -14 2Z','#8763bb',ink,2.4);
+        path('M-10 -11H10M-11 -6H11',null,'#f4ca76',2);
+        at(0,-46,1,()=>{
+          glow(0,0,32,active?'#b6ffff':'#ce9eff');
+          oval(0,0,20,25,grad(-14,21,'#fce5ff','#b69afb','#9145ce'),ink,2.8);
+          oval(0,0,14,19,grad(-19,19,'#3a2b87','#903cc6','#24c8f4'),ink,2);
+          at(0,0,1,()=>{
+            path('M0 -14C20 -8 7 18 -6 10Q-16 2 -5 -5Q5 -8 4 0',null,active?'#fff178':'#f0eaff',2.5);
+            glint(5,6,4,'white');
+          },t*1.8);
+          star(0,-23,8,'#ffe951',ink,1.6);
+        });
+      });
+    });
+    if(b.bell){
+      const ring=game.lampBeam&&game.score-(game.atBell?1:0)===game.total-1;
+      at(b.bell.x,b.bell.y,1,()=>{
+        oval(0,0,22,6,'#c88036',ink,2);
+        path('M-5 0V-34H5V0Z','#ad6737',ink,2);
+        at(0,-48,1,()=>{
+          if(ring){glow(0,0,43,'#ffed52');oval(0,0,24+2*Math.sin(t*6),24+2*Math.sin(t*6),null,'white',2);}
+          oval(0,-17,4,5,'#f79330',ink,2.2);
+          oval(0,11,6,7,'#ffac31',ink,2.2);
+          path('M-17 9C-8 2 -18 -13 0 -15C18 -13 8 2 17 9Q4 14 -17 9Z',grad(-15,13,'#fff897','#ffce26','#f47928'),ink,2.6);
+          path('M-14 5Q0 9 14 5',null,'#a96023',2);
+          path('M-8 -2Q-8 -8 -4 -9',null,'#fffbc7',3);
+          path('M-19 -7Q-23 -1 -20 3M19 -7Q23 -1 20 3',null,'#fff9e7',2.6);
+        },.16*Math.sin((ring?8:3)*t));
+      });
+    }
+  }
+  function badge(c,pt,on,t){
+    if(!pt.kind||pt.kind==='plain')return;
+    const {at,path,oval,glow}=Sea.tools(c);
+    at(pt.x,pt.y-49,1,()=>{
+      const ice=pt.kind==='ice',moon=pt.kind==='moon';
+      const color=ice?'#38c3f7':moon?'#b287fb':'#f35e97';
+      if(on)glow(0,0,30,'#fff78d');
+      oval(0,0,14,14,on?'#ffef78':color,ink,2.5);
+      oval(0,0,11,11,ice?'#2161a8':moon?'#5939a8':'#9f265d',on?'#fff':'#ffffff99',1.4);
+      if(ice)for(let i=0;i<3;i++)at(0,0,1,()=>path('M0 -8V8',null,'#d8ffff',2.5),i*Math.PI/3);
+      else if(moon)path('M2 -8Q-9 1 6 5C-5 14 -14 -5 2 -8','#fff3a8');
+      else path('M-5 -6 5 6M-5 6 5 -6',null,'#fff7e7',3.1);
+      if(on)oval(0,0,17+Math.sin(t*4),17+Math.sin(t*4),null,'#fff981',2.5);
+    });
+  }
+  function float(c,pt,dx,dy,t){
+    const {oval,at,path}=Sea.tools(c);
+    const m=Math.hypot(dx,dy);
+    if(m>.08)for(let i=0;i<6;i++){
+      const r=((t*2+i*.17)%1);
+      oval(pt.x-dx*r*46+Math.cos(i*5)*11,pt.y-dy*r*35+Math.sin(i*5)*6,5-3*r,2.2,'#e4ffffaf');
+    }
+    at(pt.x,pt.y+2,1,()=>{
+      oval(0,4,28,8,'#033c6b47');oval(0,2,27,7,null,'#fff',1.7);
+      oval(0,1,25,7,'#f27244',ink,2);
+      oval(0,0,16,4.5,'#fffbb4',ink,1.5);
+      path('M-18 -3L-20 4M18 -3 20 4',null,'#fff',4);
+    },dx*.045);
+  }
+  function guide(c,game,t){
+    const point=game.waypoint;
+    if(!point)return;
+    const a=game.state.player,{oval,at,path}=Sea.tools(c);
+    c.save();c.setLineDash([3,10]);c.lineDashOffset=-t*24;
+    const line='M'+a.x+' '+(a.y-49)+'L'+point.x+' '+(point.y-49);
+    path(line,null,'#164965',5.3);path(line,null,'#fffdf2',3);
+    c.restore();
+    at(point.x,point.y-49,1,()=>{
+      oval(0,0,26,26,null,'#083b68',4);oval(0,0,26,26,null,'#fff',2);
+      path('M-7 -34H7L0 -26Z','#ffe336',ink,2);
+    });
+  }
+  return {mechanisms,badge,float,guide};
+})();
+
+</script>
+  <script>
 const TideView = (() => {
   const {tau,ink}=Sea;
   const height=49;
   const cap=point=>({x:point.x,y:point.y-height});
   const botImages={};
-  for(const id of [0,2]){
+  for(const id of [0,1,2,3,4]){
     const image=new Image();
     const source=Art.hero(id).replace('<svg ','<svg width="300" height="300" ');
     image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(source);
     botImages[id]=image;
   }
-  function whale(c,t,awake){
+  function whale(c,t,awake,sea){
     const {oval,path,grad,at,text,star,glint}=Sea.tools(c);
     const wave=Math.sin(t*2);
     oval(-4,22,63,14,'#1048814a');
@@ -666,6 +1362,36 @@ const TideView = (() => {
       }else path('M-9 -7q6 7 12 0m29 0q6 7 12 0M12 0q5 5 10 0',null,ink,3.3);
       oval(-10,0,5,2.6,'#ff9ca3');oval(44,0,5,2.6,'#ff9ca3');
       star(-28,-13,7,'#ffe260',ink,1.8,.2);
+      // Each sea has a little souvenir. It stays out of the play area.
+      if(sea)at(24,-37,1,()=>{
+        if(sea===1||sea===5){
+          for(let i=0;i<5;i++)at(0,0,1,()=>{
+            oval(0,-7,5.6,7,sea===1?'#ff9bb8':'#ff7954',ink,1.9);
+          },i*tau/5);
+          oval(0,0,5,5,'#ffec66',ink,1.7);
+          path('M8 -4Q13 -18 23 -13Q22 -4 8 -4Z','#87e664',ink,2);
+        }else if(sea===2){
+          path('M-16 0Q3 -30 17 1Q0 -4 -16 0Z','#ad95ec',ink,2);
+          path('M-15 -1Q-17 -20 -25 -12Q-21 -26 0 -14Z','#ad95ec',ink,2);
+          oval(-24,-11,5,5,'#ffde64',ink,2);
+          path('M-16 -2Q0 -8 19 -1L18 4Q1 -1 -16 4Z','#fffde3',ink,2);
+        }else if(sea===3){
+          path('M-17 4 -22 -11 -9 -5 0 -18 8 -4 18 -10 16 4Z','#c7ffff',ink,2.3);
+          for(let i=0;i<3;i++)at(0,-2,1,()=>path('M0 -7V7',null,'#3496d5',2.4),i*Math.PI/3);
+        }else if(sea===4||sea===8){
+          path('M-14 -3Q-34 -17 -8 -18Q17 -21 18 -8Q17 -5 12 -2L12 3H-14Z','#fffbea',ink,2.5);
+          path('M-14 -3H13V2H-14Z','#ef6356',ink,2);
+          star(0,-10,5.4,'#ffdf46',ink,1.5);
+        }else if(sea===6||sea===7){
+          if(sea===7)path('M-2 -18C-22 -11 -11 14 8 2Q-7 4 -2 -18','#ffe86b',ink,2.3);
+          star(sea===6?0:10,-7,sea===6?14:8,'#ffde63',ink,2,.2);
+          glint(18,-15,5,'white');
+        }else{
+          path('M-14 4 -19 -11 -7 -5 0 -15 7 -4 17 -11 14 4Z','#ffe463',ink,2.5);
+          oval(0,-3,3,4,'#f97667',ink,1.5);
+          for(const [x,y] of [[-19,-11],[0,-15],[17,-11]])oval(x,y,3,3,'#fff6a1',ink,1.5);
+        }
+      },.22);
       path('M3 -42Q2 -51 -4 -57',null,ink,3.8);
       oval(-5,-57,6.1,6.1,awake?'#ffdc31':'#89a9cb',ink,2.3);
       oval(-7,-59,1.75,1.75,'#fff');
@@ -730,7 +1456,7 @@ const TideView = (() => {
   function pilot(c,loc,id,t,player,moving,active,face){
     const {oval,path,at,glow}=Sea.tools(c);
     const top=cap(loc),ang=moving?Math.sin(t*16)*.08:0,bounce=moving?Math.sin(t*16)*2.4:Math.sin(t*3+id)*1.3;
-    const color=id===0?'#ffda38':'#4de9ff';
+    const color=Fight.heroes[id].color;
     oval(loc.x,loc.y,20,6,'#7538153d');
     if(!player){
       oval(loc.x,loc.y-1,23,7,color,ink,2);
@@ -755,15 +1481,16 @@ const TideView = (() => {
       c.restore();
     }
   }
-  function wire(c,ray,t,mixed,id) {
+  function wire(c,ray,t,mixed,id,blocked=false,shadow=false) {
     if(!ray.length)return;
-    const {oval,glint}=Sea.tools(c), tone=mixed?'#70f7ff':id===0?'#ffcf15':'#66dfff';
+    const {oval,glint}=Sea.tools(c), tone=blocked?'#ff5148':shadow?'#d7acff':mixed?'#70f7ff':Fight.heroes[id].color;
     c.save();
+    if(shadow){c.setLineDash([8,7]);c.lineDashOffset=-t*22;}
     for(let i=1;i<ray.length;i++){
       const a=cap(ray[i-1]),b=cap(ray[i]),len=Bay.dist(a,b);
       if(!len)continue;
       c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);
-      for(const [w,color] of [[14,tone+'48'],[7,'#204564'],[5,tone],[2.2,'#fffffa']]){
+      for(const [w,color] of [[14,tone+'48'],[7,'#204564'],[5,tone],[2.2,blocked?'#ffb881':'#fffffa']]){
         c.strokeStyle=color;c.lineWidth=w;c.stroke();
       }
       for(let j=0;j<len;j+=55){
@@ -795,7 +1522,8 @@ const TideView = (() => {
       c.setTransform(k,0,0,k,this.el.width/2-200*k,this.mid*this.ratio);
     }
     burst(event,pos){
-      const colors={cold:'#a5ffff',join:'#fff25c',star:'#ffe33f',light:'#fff360',freeze:'#8ffaff',pin:'#ffcb5c',win:'#ffe941'};
+      const colors={cold:'#a5ffff',join:'#fff25c',star:'#ffe33f',light:'#fff360',freeze:'#8ffaff',pin:'#ffcb5c',win:'#ffe941',
+        gate:'#d7aaff',mirror:'#c1baff',garden:'#9df88c',bloom:'#fff19d'};
       if(!colors[event])return;
       const t=performance.now()/1000;
       for(let i=0;i<(event==='win'?56:14);i++){
@@ -821,12 +1549,18 @@ const TideView = (() => {
           path('M-9 0Q1 -9 9 0Q1 9 -9 0L-14 -4V4Z','#145e8560');
         },Math.cos(a)*.14);
       }
-      if(s.won)for(const l of board.lamps){
+      if(s.won)for(const l of [...board.lamps,...(board.flowers||[])]){
         const {x,y}=cap(l);
         const g=c.createLinearGradient(x,y,200,70);g.addColorStop(0,'#fff886ef');g.addColorStop(1,'#fffcd629');
         path('M'+x+' '+y+' 152 60 248 60Z',g);
       }
-      at(206+Math.sin(t)*2,67,.87,()=>whale(c,t,s.won));
+      at(206+Math.sin(t)*2,board.surf?58:67,board.surf ? .76 : .87,()=>whale(c,t,s.won,Math.floor(game.level/10)));
+      if(s.won&&game.level===99){
+        for(let i=0;i<100;i++){
+          const x=12+((83*i+t*8)%378),y=12+((i*27+t*28)%480);
+          star(x,y,2+3*Math.sin(t+i)**2,i%2?'#ffea67':'#fff9cd',null,0,t+i);
+        }
+      }
       if(!s.pearl){
         const {x,y}=cap(board.star);
         oval(x,y+39,12,3.5,'#11708c50');
@@ -837,20 +1571,23 @@ const TideView = (() => {
           glint(-9,-11,4,'white');
         });
       }
-      const ray=game.line;
+      const rays=game.segments,shadows=game.shadows;
+      if(board.surf)Tidepool.mechanisms(c,game,t);
       board.posts.forEach((pt,i)=>peg(c,pt,s.pins.includes(i),t));
-      board.lamps.forEach((pt,i)=>lamp(c,pt,game.lights[i],s.frozen===i,t,Bay.nearest(pt,ray).d<32));
-      wire(c,ray,t,game.mixed,game.hero);
+      board.lamps.forEach((pt,i)=>lamp(c,pt,game.lights[i],s.frozen===i,t,Bay.touches(pt,rays,32)));
+      shadows.forEach(ray=>wire(c,ray,t,false,4,game.blocked,true));
+      rays.forEach(ray=>wire(c,ray,t,game.mixed,game.buddy.type,game.blocked));
       // A lens has a small pickup radius. Show the remaining gap when a
       // glancing ray is close enough, so every successful contact is visible.
       board.lamps.forEach((point,i)=>{
         if(!game.lights[i]||s.frozen===i)return;
-        const {q,d}=Bay.nearest(point,ray);
+        const {q,d}=rays.concat(shadows).map(ray=>Bay.nearest(point,ray)).sort((a,b)=>a.d-b.d)[0]||{};
         if(d<10||!q)return;
         const side=cap(q),center=cap(point);
         path('M'+side.x+' '+side.y+'L'+center.x+' '+center.y,null,'#fffab5',4.5);
         glint(side.x,side.y,6,'#fff');
       });
+      if(board.surf)board.lamps.forEach((pt,i)=>Tidepool.badge(c,pt,game.lights[i],t));
       board.mates.forEach((pt,i)=>{
         pilot(c,pt,pt.type,t,false,false,s.anchor===i,pt.x<200);
         const gap=Bay.dist(pt,s.player);
@@ -862,10 +1599,12 @@ const TideView = (() => {
           c.strokeStyle='#fffbb7';c.lineWidth=3;c.stroke();
           glint(x,y,9+2*Math.sin(t*9),'#fff');c.restore();
         }
-        if(s.frozen>=0&&!game.buddy&&pt.type!==game.hero)text('z',pt.x+16,pt.y-60,15);
+        if(s.frozen>=0&&!game.buddy&&pt.type===2-game.hero)text('z',pt.x+16,pt.y-60,15);
       });
+      if(board.surf)Tidepool.float(c,s.player,dx,dy,t);
       pilot(c,s.player,game.hero,t,true,!!(dx||dy)&&!s.won,!!game.buddy,dx>0);
       if(ready)text('你',s.player.x,s.player.y+15,14,'#fff',ink,3.6);
+      if(board.surf&&game.guideOn)Tidepool.guide(c,game,t);
       this.fx=this.fx.filter(f=>{
         const r=(t-f.t)/f.life;
         if(r>=1)return false;
@@ -884,17 +1623,22 @@ const TideView = (() => {
   'use strict';
   const $=id=>document.getElementById(id);
   const {icon,hero,mark,svg}=Art;
-  const {levels,Room,clamp}=Bay;
+  const {levels,Room,clamp,seas}=Bay;
   const paint=(d)=>svg('0 0 28 28','<g stroke="#183850" stroke-width="2.25">'+d+'</g>');
   const bulb=paint('<path d="M10 20v-2a9 9 0 1 1 8 0v2Z" fill="#ffdc3b"/><path d="M10 20h8v4h-8Zm3 6h2M14 20v-7l-3-2m3 2 3-2"/><path d="M9 10q1-4 5-4" stroke="white"/>');
   const chart=paint('<path d="m2 6 8-3 8 3 8-3v19l-8 3-8-3-8 3Z" fill="#84dcee"/><path d="M10 3v19M18 6v19" opacity=".5"/><path d="m6 17 9-7 6 6" stroke-dasharray="1 4"/><path d="M10 8q0 3-3.5 6T3 8a3.5 3.5 0 0 1 7 0Z" fill="#ff7853"/><path d="m20 15 4 4m0-4-4 4"/>');
   const lantern=paint('<path d="M8 11 5 25h18l-3-14Z" fill="white"/><path d="M6 21l1-6h14l1 6Z" fill="#ff6754"/><path d="M8 6h12v6H8Z" fill="#ffec64"/><path d="M5 6h18L14 1Z" fill="#ff704e"/>');
   const view=new TideView($('ocean'));
   const key='wifi-bay-progress-v1';
-  const prefs={complete:[0,0,0,0,0],sound:true,level:0,hero:0};
+  const prefs={complete:[],sound:true,level:0,hero:0};
   try{Object.assign(prefs,JSON.parse(localStorage.getItem(key)||'{}'));}catch{}
+  const oldLength=prefs.complete?.length;
+  prefs.complete=levels.map((_,i)=>[1,2].includes(prefs.complete?.[i])?prefs.complete[i]:0);
+  if(!Number.isInteger(prefs.level)||!levels[prefs.level])prefs.level=0;
+  if(oldLength===5&&prefs.complete.slice(0,5).every(Boolean))prefs.level=5;
+  if(prefs.hero!==2)prefs.hero=0;
   const persist=()=>{try{localStorage.setItem(key,JSON.stringify(prefs));}catch{}};
-  let game,mode,scale,mid,audio,winTime=0,hint=0,toastTime=0,prevTime,lastText;
+  let game,mode,scale,mid,audio,winTime=0,hint=0,toastTime=0,prevTime,lastText,progressAt=0,best=0;
   const input={id:null,x:0,y:0,left:false,keys:new Set()};
   const num=i=>String(i+1).padStart(2,'0');
   function play(chord) {
@@ -923,12 +1667,20 @@ const TideView = (() => {
     };
     const notes={join:[392,523,784],cold:[587,740,880],freeze:[988,1175,1480],light:[784],out:[392,330],star:[988,1175,1568],
       bare:[330],pin:[440,659],unpin:[659,440],win:[523,659,784,1046,988,1046,1318]};
-    if(notes[event])play(notes[event]);
-    if(messages[event])toast(messages[event]);
+    const chord=[523,587,659,784,880,1046,1175,1318];
+    const melody={garden:[523,784],gate:[659,988,1318],mirror:[784,988,1175],
+      bloom:[chord[game.state.bloom],chord[game.state.bloom+2]],shh:[294,247]};
+    if(event==='win'&&game.level%10===9)play([392,523,659,784,988,1046,1318,1568]);
+    else if(melody[event])play(melody[event]);
+    else if(game.board.surf&&event==='light')play([chord[game.score+1]||1046]);
+    else if(notes[event]&&!(game.board.surf&&event==='out'))play(notes[event]);
+    if(messages[event]&&!game.board.surf)toast(messages[event]);
+    if(game.board.surf&&event==='star')toast('捞到一颗海星！',.85);
     view.burst(event,where);
     if(event==='win'){
       toast('');release();mode='celebrate';winTime=performance.now()/1000;
       prefs.complete[game.level]=Math.max(prefs.complete[game.level],game.state.pearl?2:1);
+      prefs.level=game.level+1<levels.length?game.level+1:Math.max(0,prefs.complete.findIndex(n=>!n));
       persist();
     }
   }
@@ -943,16 +1695,47 @@ const TideView = (() => {
   $('chart').innerHTML=chart;$('idea').innerHTML=bulb;
   $('undo').innerHTML='<i>'+paint('<path d="M3 11 10 4M3 11l7 7M3 11h14c9 0 10 12 0 12h-4" fill="none" stroke-width="3.3"/>')+'</i>撤回';
   $('reset').innerHTML='<i>'+icon('retry')+'</i>重来';
+  function sailingTip(){
+    const s=game.state,b=game.board,next=b.flowers[s.bloom];
+    if(game.blocked)return '河豚碰到光了 · 把红线移开';
+    if(!game.buddy&&s.frozen<0&&!s.bloom&&mode==='play'&&performance.now()-progressAt<3200)return b.question;
+    if(next)return mark(next.type)+(next.type===1?'火仔':'芽芽')+'的'+(next.type===1?'红':'绿')+'光 · 扫过 '+(s.bloom+1)+' 号花苞';
+    if(b.lamps.some((l,i)=>l.kind==='ice'&&s.frozen!==i)){
+      return mark(2)+(game.mixed?'用冰电线扫过雪花灯':'找'+(game.hero===0?'阿冰':'小闪')+'融合 · 冻住雪花灯');
+    }
+    if(game.garden)return '花已开齐 · 换个伙伴点灯';
+    if(game.mixed)return mark(2)+'冰电线 · 只冻住第一盏灯';
+    if(!game.buddy){
+      if(b.mirror)return mark(4)+'牵星宝的线 · 倒影点亮月牙灯';
+      if(s.frozen>=0)return mark(game.hero)+'冰晶已留住 · 现在找同色伙伴';
+      if(b.mates.some(m=>m.type===2-game.hero))return '冰电能冻住一盏 · 同色能串起多盏';
+      return mark(game.hero)+'滑向同色伙伴，碰天线牵起光线';
+    }
+    if(b.bell&&game.lights.every(Boolean))return '灯亮了 · 保持光线，去碰金铃';
+    if(b.lamps.some((l,i)=>l.kind==='cross'&&!game.lights[i]))return '星纹灯 · 让两段实线在灯芯交叉';
+    if(game.moon&&b.lamps.some((l,i)=>l.kind==='moon'&&!game.lights[i]))return mark(4)+'月牙灯 · 用左右对称的虚线点亮';
+    if(b.gates.length&&!s.pins.some(i=>i>=b.posts.length))return '滑进紫色星门 · 把光带到另一边';
+    if(b.bell)return '让灯同时亮着，滑到金铃旁';
+    if(b.posts.length&&!s.pins.length)return '带光靠近铜桩 · 固定这一段';
+    if(s.pins.length)return '再次经过铜桩或星门，可以解开';
+    return mark(game.hero)+'牵动光线 · 同时点亮所有灯';
+  }
   function hud(){
-    const s=game.state,b=game.board,lit=game.lights.filter(Boolean).length;
-    const current=[mode,lit,s.anchor,s.frozen,s.pearl,s.pins.length,game.history.length].join(':');
+    const s=game.state,b=game.board,lit=game.score,now=performance.now();
+    if(lit>best){progressAt=now;best=lit;}
+    const current=[mode,lit,s.anchor,s.frozen,s.bloom,s.pearl,s.pins.length,game.history.length,
+      game.blocked,game.atBell,game.lights.join(),now-progressAt>3200,now-progressAt>25000,!!game.guideOn].join(':');
     if(current===lastText)return;
     lastText=current;
-    $('record').innerHTML=lantern+lit+' / '+b.lamps.length+'<i></i>'+mark(4,s.pearl?'#ffda32':'#739faf');
+    $('record').innerHTML=(b.lamps.length?lantern:mark(b.flowers[0].type))+lit+' / '+game.total+'<i></i>'+mark(4,s.pearl?'#ffda32':'#739faf');
+    $('record').setAttribute('aria-label','目标 '+lit+' / '+game.total+(s.pearl?'，已获得海星':'，还未获得海星'));
     $('undo').disabled=!game.history.length||mode!=='play';
     $('reset').disabled=mode==='celebrate';
     $('idea').disabled=s.won;
+    $('idea').classList.toggle('nudge',mode==='play'&&now-progressAt>25000&&!game.guideOn);
+    $('idea').classList.toggle('guiding',!!game.guideOn);
     if(mode==='celebrate')$('tip').textContent='灯光连成一片，小鲸醒了！';
+    else if(b.surf)$('tip').innerHTML=sailingTip();
     else if(game.mixed)$('tip').innerHTML=mark(2)+'冰电线 · 冻住第一盏碰到的灯';
     else if(s.pins.length)$('tip').textContent='线已挂好 · 再经过铜桩可取下';
     else if(game.buddy)$('tip').innerHTML=mark(game.hero)+'同频强光 · '+(game.level===0?'走动看看光线的变化':'同时点亮所有航灯');
@@ -963,26 +1746,35 @@ const TideView = (() => {
     hideSheet();release();toast('');view.fx.length=0;
     game=new Room(index,selected,react);
     prefs.level=index;prefs.hero=selected;persist();
-    hint=0;lastText='';mode=playNow?'play':'pick';
+    hint=0;best=0;progressAt=performance.now();lastText='';mode=playNow?'play':'pick';
     $('name').innerHTML='<small>'+num(index)+'</small>'+game.board.name;
     $('pick').hidden=playNow;$('steer').hidden=!playNow;$('win').hidden=true;
-    $('ask').innerHTML=game.board.question+'<small>选一个角色出发，点亮航灯唤醒小鲸</small>';
+    $('ask').innerHTML=game.board.question+'<small>'+seas[Math.floor(index/10)][0]+'　·　选个角色出发，唤醒小鲸</small>';
     $('starters').innerHTML=[0,2].map(id=>
       '<button class="starter '+(id?'cold':'')+'">'+hero(id)+'<span>'+Fight.heroes[id].name+'<small>'+(id?'冰霜天线':'闪电天线')+'</small></span></button>').join('');
     [...$('starters').children].forEach((btn,i)=>btn.onclick=()=>begin(i*2));
     resize();hud();
   }
   function begin(id){
-    openIsland(game.level,id,true);play([523,659]);
+    const guide=game.guideOn;
+    openIsland(game.level,id,true);game.guideOn=guide;if(guide)hint=3;
+    play([523,659]);
   }
   function finish(){
     mode='win';$('steer').hidden=true;$('win').hidden=false;
     const last=game.level===levels.length-1, all=prefs.complete.every(Boolean);
-    $('win').innerHTML='<h2>'+mark(4,game.state.pearl?'#ffdb38':'#cbdbd9')+(all?'五座岛都亮了！':'小鲸醒啦！')+'</h2>'+
-      '<p>'+game.board.note+'</p><div><button class="cta secondary" id="again">再逛一次</button>'+
-      '<button class="cta" id="further">'+(last?'返回群岛':'去下一岛')+icon('right')+'</button></div>';
+    const region=Math.floor(game.level/10),earned=cleared(region);
+    const next=last?prefs.complete.findIndex(n=>!n):game.level+1;
+    const title=prefs.complete.every(n=>n===2)?'百颗海星，全收集！':all?'百座灯塔，全亮了！':
+      earned===10?seas[region][0]+'全亮了！':last?'百岛灯塔亮了！':'小鲸醒啦！';
+    $('win').innerHTML='<h2>'+mark(4,game.state.pearl?'#ffdb38':'#cedbd9')+title+'</h2>'+
+      '<p>'+game.board.note+'</p><div class="progress">'+track(region)+'</div>'+
+      '<div><button class="cta secondary" id="again">重玩</button>'+
+      (last?'':'<button class="cta secondary" id="change" title="换角色进入下一岛">换人</button>')+
+      '<button class="cta" id="further">'+(last?(next<0?'查看航图':'继续探索'):'下一岛')+icon('right')+'</button></div>';
     $('again').onclick=()=>openIsland(game.level);
-    $('further').onclick=()=>last?maps():openIsland(game.level+1);
+    if(!last)$('change').onclick=()=>openIsland(next);
+    $('further').onclick=()=>next<0?maps():openIsland(next,game.hero,true);
   }
   function hideSheet(){
     $('modal').hidden=true;$('deck').inert=false;
@@ -994,28 +1786,57 @@ const TideView = (() => {
     $('close').onclick=hideSheet;$('close').focus({preventScroll:true});
     play([587]);
   }
-  function maps(){
-    sheet('灯塔湾','<button id="speaker" class="round" aria-label="切换音效"></button>'+
-      '<p class="story">点亮 '+prefs.complete.filter(Boolean).length+' / 5　 ·　海星 '+prefs.complete.filter(n=>n===2).length+' / 5</p>'+
-      '<div class="maps">'+levels.map((v,i)=>'<button class="map '+(game.level===i?'current':'')+'"><em>'+num(i)+'</em><span>'+v.name+
-        '</span><small>'+(prefs.complete[i]?'已唤醒':game.level===i?'当前':'去看看')+'</small>'+mark(4,prefs.complete[i]===2?'#ffca2d':'#e0e6e5')+'</button>').join('')+
-      '</div><p style="margin-top:16rem">所有岛屿都能直接试玩。<br>让光线扫过海星，带着它过关。</p>');
-    [...document.querySelectorAll('.map')].forEach((button,i)=>button.onclick=()=>openIsland(i));
+  const cleared=region=>prefs.complete.slice(region*10,region*10+10).filter(Boolean).length;
+  const track=region=>prefs.complete.slice(region*10,region*10+10).map((n,i)=>
+    '<i class="dot '+(n===2?'gold':n?'on':'')+(region*10+i===game.level?' here':'')+'"></i>').join('');
+  function maps(event,region=Math.floor(game.level/10)){
+    const overview=region===-1;
+    const count=prefs.complete.filter(Boolean).length,stars=prefs.complete.filter(n=>n===2).length;
+    const panels=overview?seas.map(([name],i)=>
+      '<button class="region '+(Math.floor(game.level/10)===i?'current':'')+'">'+
+      '<em>'+num(i)+'</em><strong>'+name+'</strong><span class="progress">'+track(i)+'</span>'+
+      '<small>'+cleared(i)+'/10</small></button>').join(''):
+      levels.slice(region*10,region*10+10).map((v,j)=>{
+        const i=region*10+j,n=prefs.complete[i];
+        return '<button class="map '+(game.level===i?'current':n?'cleared':'')+'"><em>'+num(i)+'</em>'+
+          '<span>'+v.name+'<small>'+(game.level===i?'当前':n===2?'捞到海星':n?'已唤醒':'去看看')+'</small></span>'+
+          mark(4,n===2?'#ffca2d':'#d9e6ea')+'</button>';
+      }).join('');
+    sheet(overview?'灯塔湾 · 全海域':'群岛航图','<button id="speaker" class="round" aria-label="切换音效"></button>'+
+      '<div class="tally">'+lantern+count+' / '+levels.length+mark(4,'#ffcb30')+stars+' / '+levels.length+'</div>'+
+      (overview?'':'<nav><button id="prev" aria-label="上一海域">'+icon('right')+'</button>'+
+        '<button id="regions">第 '+(region+1)+' 海域　'+seas[region][0]+' ▾</button>'+
+        '<button id="next" aria-label="下一海域">'+icon('right')+'</button></nav>')+
+      '<div class="'+(overview?'regions':'maps')+'">'+panels+'</div>'+
+      '<p class="legend">'+(overview?'选择海域，去任何一座岛。':seas[region][1])+'</p>'+
+      (overview?'':'<button id="allSeas" class="cta secondary">'+chart+'查看十个海域</button>'));
+    if(overview){
+      [...document.querySelectorAll('.region')].forEach((button,i)=>button.onclick=()=>maps(null,i));
+    }else{
+      [...document.querySelectorAll('.map')].forEach((button,i)=>button.onclick=()=>openIsland(region*10+i));
+      $('prev').onclick=()=>maps(null,(region+seas.length-1)%seas.length);
+      $('next').onclick=()=>maps(null,(region+1)%seas.length);
+      $('regions').onclick=$('allSeas').onclick=()=>maps(null,-1);
+    }
     const set=()=>$('speaker').innerHTML=icon(prefs.sound?'volume':'mute');
     $('speaker').onclick=()=>{prefs.sound=!prefs.sound;set();persist();play([523]);};set();
   }
   function clues(more=false){
     hint=more===true?Math.min(3,hint+1):Math.max(1,hint);
+    const optional=game.board.surf&&hint===3;
     sheet('瓶中信','<div class="hints">'+game.board.clues.slice(0,hint).map((v,i)=>'<p><b>'+['看一看','试试看','一条走法'][i]+'</b>'+v+'</p>').join('')+
-      '</div><button class="cta" id="nextClue">'+['','再看一条提示','看看具体走法','回去试试'][hint]+'</button>');
-    $('nextClue').onclick=hint===3?hideSheet:()=>clues(true);
+      '</div><button class="cta" id="nextClue">'+(optional?(game.guideOn?'关闭航线':'打开航线'):['','再看一条提示','看看具体走法','回去试试'][hint])+'</button>');
+    $('nextClue').onclick=hint===3?()=>{
+      if(optional)game.guideOn=!game.guideOn;
+      hideSheet();
+    }:()=>clues(true);
   }
   $('chart').onclick=maps;$('idea').onclick=clues;
   $('modal').onclick=e=>{if(e.target===$('modal'))hideSheet();};
   $('reset').onclick=()=>begin(game.hero);
   $('undo').onclick=()=>{
     release();if(!game.undo())return;
-    lastText='';view.fx.length=0;toast('已回到上次出发的位置',1);hud();play([440,392]);
+    lastText='';view.fx.length=0;toast('已撤回',.65);hud();play([440,392]);
   };
   function steer(x,y){
     const d=Math.hypot(x,y),v=clamp((d-.11)/.69,0,1);
@@ -1070,6 +1891,7 @@ const TideView = (() => {
     const k=e.key.toLowerCase();
     if(k==='escape'){if(!$('modal').hidden)hideSheet();else maps();return;}
     if(!$('modal').hidden)return;
+    if(mode==='win'&&k==='enter')$('further').click();
     if(mode==='pick'&&(k==='1'||k==='2'))begin(k==='1'?0:2);
     if(!playable())return;
     if(k==='z')$('undo').click();
@@ -1086,7 +1908,7 @@ const TideView = (() => {
     prevTime=t;
     if($('modal').hidden){
       if(mode==='play')game.step(dt,input.x,input.y);
-      if(mode==='celebrate'&&t-winTime>1.12)finish();
+      if(mode==='celebrate'&&t-winTime>(game.level%10===9?1.05:.6))finish();
       if(t>toastTime)$('toast').hidden=true;
       hud();view.draw(game,t,input.x,input.y,mode==='pick');
     }
